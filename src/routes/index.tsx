@@ -10,6 +10,13 @@ import storeImage from "@/assets/donation-store.png.asset.json";
 import caseImage from "@/assets/case-portal.png.asset.json";
 import workImage from "@/assets/work-areas.png.asset.json";
 import signImage from "@/assets/association-sign.png.asset.json";
+import cartonsImage from "@/assets/cartons-distribution.png.asset.json";
+import waterImage from "@/assets/water-housing.png.asset.json";
+import cashImage2 from "@/assets/cash-donations-2.png.asset.json";
+import volunteerImage from "@/assets/volunteer-portal.png.asset.json";
+import hospitalImage from "@/assets/hospital-57357.png.asset.json";
+import blanketsImage from "@/assets/blankets.png.asset.json";
+import adhiyaImage from "@/assets/adhiya.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,10 +33,11 @@ export const Route = createFileRoute("/")({
 });
 
 const PHONE = association.phone;
-const portalImages = [caseImage, storeImage];
+const portalImages = [caseImage, storeImage, volunteerImage];
 const portalImageAlts = [
   "بوابة تسجيل الحالات: تقديم طلب المساعدة إلكترونياً، وإرفاق المستندات المطلوبة، ومتابعة طلب سابق.",
   "متجر التبرعات: اختيار باب الخير، وتسجيل التبرع، ورفع إيصال التحويل، ومتابعة حالة التبرع إلكترونياً.",
+  "تسجيل المتطوعين: الانضمام إلى فريق المتطوعين في جمعية الخير للجميع للمساهمة في خدمة المجتمع ومساعدة مستحقينا.",
 ];
 
 function AssociationImage({ src, alt }: { src: string; alt: string }) {
@@ -44,12 +52,12 @@ const news = [
 ];
 
 const programs = [
-  { icon: Heart, title: "زيارة مستشفى 57357.. الأمل يستحق الدعم", text: "وراء كل طفل حكاية صبر وبطولة. نظّمت الجمعية زيارة ميدانية لمستشفى 57357 للوقوف بجانب أبطال الأمل ومشاركتهم لحظات الدعم النفسي والمعنوي.", points: ["تقديم الدعم المعنوي بإهداء الألعاب والهدايا الرمزية للأطفال.", "تعزيز التكافل المجتمعي خلف أبطالنا الصغار وعائلاتهم.", "صنع الفارق: كل مساهمة رسالة حب وأمل."] },
-  { icon: Droplets, title: "إعمار ووصلات مياه.. قطرة حياة", text: "نساهم في توصيل المياه وإعمار احتياجات الأسر الأكثر احتياجاً لتصل المياه النظيفة إلى كل بيت محتاج.", points: ["توفير مياه نظيفة وصحية للأسر المحتاجة.", "دعم المجتمعات المستحقة وتخفيف المعاناة.", "إحداث أثر مستدام وتحسين جودة الحياة."] },
-  { icon: Package, title: "التبرعات العينية.. خير يصل إلى البيوت", text: "نستقبل التبرعات العينية ونوصلها لمستحقيها بكل شفافية وأمانة. فالعطاء ليس بحجمه ولكن بأثره.", points: ["الملابس والأغطية.", "المواد الغذائية والمؤونة.", "المستلزمات والأدوات المنزلية."] },
-  { icon: ShoppingBasket, title: "توزيع كراتين الخير.. الخير في كل بيت", text: "نوفّر ونوزّع كراتين المواد الغذائية على الأسر الأولى بالرعاية لتخفيف الأعباء وإدخال الطمأنينة إلى بيوتهم.", points: ["كن شريكاً في الخير وساهم في تجهيز كرتونة لأسرة محتاجة."] },
-  { icon: Gift, title: "ذبح الأضحية وتوزيع اللحوم.. أضحيتك فرحة لغيرك", text: "شارك في مشروع الأضاحي وساهم في إيصال اللحوم إلى الأسر المستحقة حتى تعم فرحة العيد.", points: ["اجعل لأضحيتك أثراً طيباً في حياة الآخرين."] },
-  { icon: HandCoins, title: "التبرعات النقدية.. ساهم بما تستطيع", text: "بمساهمتك تكون سبباً في مساعدة أسرة أو تفريج كرب محتاج. مهما كان مبلغ تبرعك، له أثر طيب.", points: ["يداً بيد نصنع فرقاً."] },
+  { icon: Heart, title: "زيارة مستشفى 57357.. الأمل يستحق الدعم", text: "وراء كل طفل حكاية صبر وبطولة. نظّمت الجمعية زيارة ميدانية لمستشفى 57357 للوقوف بجانب أبطال الأمل ومشاركتهم لحظات الدعم النفسي والمعنوي.", points: ["تقديم الدعم المعنوي بإهداء الألعاب والهدايا الرمزية للأطفال.", "تعزيز التكافل المجتمعي خلف أبطالنا الصغار وعائلاتهم.", "صنع الفارق: كل مساهمة رسالة حب وأمل."], images: [{ src: hospitalImage.url, alt: "زيارة مستشفى 57357: متطوع من الجمعية يهدي طفلة مريضة دباً قطنياً أمام مبنى المستشفى، معاً نرسم الأمل، للتواصل 01147270703." }] },
+  { icon: Droplets, title: "إعمار ووصلات مياه.. قطرة حياة", text: "نساهم في توصيل المياه وإعمار احتياجات الأسر الأكثر احتياجاً لتصل المياه النظيفة إلى كل بيت محتاج.", points: ["توفير مياه نظيفة وصحية للأسر المحتاجة.", "دعم المجتمعات المستحقة وتخفيف المعاناة.", "إحداث أثر مستدام وتحسين جودة الحياة."], images: [{ src: waterImage.url, alt: "إعمار ووصلات مياه: منزل قيد الإعمار ويد تتلقى المياه من صنبور، معاً نبني حياة أفضل، للتواصل 01147270703." }] },
+  { icon: Package, title: "التبرعات العينية.. خير يصل إلى البيوت", text: "نستقبل التبرعات العينية ونوصلها لمستحقيها بكل شفافية وأمانة. فالعطاء ليس بحجمه ولكن بأثره.", points: ["الملابس والأغطية.", "المواد الغذائية والمؤونة.", "المستلزمات والأدوات المنزلية."], images: [{ src: blanketsImage.url, alt: "توزيع بطاطين: مجموعة بطاطين ملونة ضمن التبرعات العينية، دفء في شتاء بارد، للتواصل 01147270703." }] },
+  { icon: ShoppingBasket, title: "توزيع كراتين الخير.. الخير في كل بيت", text: "نوفّر ونوزّع كراتين المواد الغذائية على الأسر الأولى بالرعاية لتخفيف الأعباء وإدخال الطمأنينة إلى بيوتهم.", points: ["كن شريكاً في الخير وساهم في تجهيز كرتونة لأسرة محتاجة."], images: [{ src: cartonsImage.url, alt: "توزيع كراتين: متطوع يسلم كرتونة مواد غذائية لسيدة مسنة، معاً نخفف من معاناة الأسر المحتاجة، للتواصل 01147270703." }] },
+  { icon: Gift, title: "ذبح الأضحية وتوزيع اللحوم.. أضحيتك فرحة لغيرك", text: "شارك في مشروع الأضاحي وساهم في إيصال اللحوم إلى الأسر المستحقة حتى تعم فرحة العيد.", points: ["اجعل لأضحيتك أثراً طيباً في حياة الآخرين."], images: [{ src: adhiyaImage.url, alt: "ذبح الأضحية وتوزيع اللحوم: خروف ولحوم طازجة، فرحة العيد لكل محتاج، للتواصل 01147270703." }] },
+  { icon: HandCoins, title: "التبرعات النقدية.. ساهم بما تستطيع", text: "بمساهمتك تكون سبباً في مساعدة أسرة أو تفريج كرب محتاج. مهما كان مبلغ تبرعك، له أثر طيب.", points: ["يداً بيد نصنع فرقاً."], images: [{ src: cashImage.url, alt: "دعوة للتبرعات النقدية لجمعية الخير للجميع، مع صندوق تبرعات ورقم التواصل 01147270703؛ عطاؤكم يصنع فرقاً ويزرع الأمل في قلوب المحتاجين." }, { src: cashImage2.url, alt: "تبرعات نقدية: يد تضع ورقة مئة جنيه في صندوق التبرعات، معاً نحقق الخير، للتواصل 01147270703." }] },
 ];
 
 function Index() {
@@ -133,7 +141,7 @@ function Index() {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {programs.map((p) => (
             <article key={p.title} className="rounded-2xl border bg-card p-7 shadow-sm">
-              {p.icon === HandCoins && <div className="mb-5"><AssociationImage src={cashImage.url} alt="دعوة للتبرعات النقدية لجمعية الخير للجميع، مع صندوق تبرعات ورقم التواصل 01147270703؛ عطاؤكم يصنع فرقاً ويزرع الأمل في قلوب المحتاجين." /></div>}
+              {p.images && <div className="mb-5 space-y-4">{p.images.map((img) => <AssociationImage key={img.src} src={img.src} alt={img.alt} />)}</div>}
               <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary"><p.icon aria-hidden="true" /></div>
               <h3 className="mb-3 text-lg font-bold">{p.title}</h3>
               <p className="mb-4 text-sm leading-7 text-muted-foreground">{p.text}</p>
