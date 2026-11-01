@@ -29,21 +29,23 @@ const programs = [
 function Index() {
   return (
     <div dir="rtl" lang="ar" className="min-h-screen bg-background font-[Tajawal] text-foreground">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:right-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">تخطَّ إلى المحتوى</a>
       <header className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
           <span className="text-xl font-extrabold text-primary">جمعية الخير للجميع</span>
-          <a href={`tel:${PHONE}`} className="rounded-full bg-primary px-5 py-2 text-sm font-bold text-primary-foreground">تبرّع الآن</a>
+          <a href={`tel:${PHONE}`} className="rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary px-5 py-2 text-sm font-bold text-primary-foreground">تبرّع الآن</a>
         </div>
       </header>
 
+      <main id="main" tabIndex={-1}>
       <section className="bg-[image:var(--gradient-hero)] text-primary-foreground">
         <div className="mx-auto max-w-6xl px-5 py-24 text-center">
-          <p className="mb-4 text-accent">الخير يجمعنا</p>
+          <p className="mb-4 font-bold text-accent">الخير يجمعنا</p>
           <h1 className="text-4xl font-extrabold leading-tight md:text-6xl">معاً لنشر الأمل والعطاء</h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg opacity-90">معاً لدعم صحة أطفالنا وإعمار بيوتنا ورسم الأمل للجميع.</p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <a href="#donate" className="rounded-full bg-accent px-7 py-3 font-bold text-accent-foreground">طرق التبرع</a>
-            <a href="#programs" className="rounded-full border border-primary-foreground/40 px-7 py-3 font-bold">مبادراتنا</a>
+            <a href="#donate" className="rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-2 bg-accent px-7 py-3 font-bold text-accent-foreground">طرق التبرع</a>
+            <a href="#programs" className="rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-2 border border-primary-foreground/40 px-7 py-3 font-bold">مبادراتنا</a>
           </div>
         </div>
       </section>
@@ -53,11 +55,11 @@ function Index() {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {programs.map((p) => (
             <article key={p.title} className="rounded-2xl border bg-card p-7 shadow-sm">
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary"><p.icon /></div>
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary"><p.icon aria-hidden="true" /></div>
               <h3 className="mb-3 text-lg font-bold">{p.title}</h3>
               <p className="mb-4 text-sm leading-7 text-muted-foreground">{p.text}</p>
               <ul className="space-y-2 text-sm">
-                {p.points.map((x) => <li key={x} className="flex gap-2"><span className="text-accent">●</span>{x}</li>)}
+                {p.points.map((x) => <li key={x} className="flex gap-2"><span aria-hidden="true" className="text-primary">●</span>{x}</li>)}
               </ul>
             </article>
           ))}
@@ -67,14 +69,15 @@ function Index() {
       <section id="donate" className="bg-secondary">
         <div className="mx-auto max-w-4xl px-5 py-20 text-center">
           <h2 className="text-3xl font-extrabold">آليات التواصل والتبرع</h2>
-          <a href={`tel:${PHONE}`} className="mt-6 inline-flex items-center gap-2 text-3xl font-extrabold text-primary" dir="ltr"><Phone /> {PHONE}</a>
+          <a href={`tel:${PHONE}`} className="mt-6 inline-flex items-center gap-2 text-3xl font-extrabold text-primary" dir="ltr"><Phone aria-hidden="true" /> <span aria-label="اتصل بالرقم">{PHONE}</span></a>
           <div className="mt-10 grid gap-6 md:grid-cols-2 text-right">
-            <div className="rounded-2xl bg-card p-7"><Truck className="mb-3 text-primary" /><h3 className="font-bold">خدمة المندوب</h3><p className="mt-2 text-sm text-muted-foreground">يصلك مندوب الجمعية حتى باب المنزل لاستلام التبرعات العينية أو النقدية.</p></div>
-            <div className="rounded-2xl bg-card p-7"><Smartphone className="mb-3 text-primary" /><h3 className="font-bold">التبرع الكاش</h3><p className="mt-2 text-sm text-muted-foreground">عبر التحويل النقدي المباشر على الرقم {PHONE}.</p></div>
+            <div className="rounded-2xl bg-card p-7"><Truck className="mb-3 text-primary" aria-hidden="true" /><h3 className="font-bold">خدمة المندوب</h3><p className="mt-2 text-sm text-muted-foreground">يصلك مندوب الجمعية حتى باب المنزل لاستلام التبرعات العينية أو النقدية.</p></div>
+            <div className="rounded-2xl bg-card p-7"><Smartphone className="mb-3 text-primary" aria-hidden="true" /><h3 className="font-bold">التبرع الكاش</h3><p className="mt-2 text-sm text-muted-foreground">عبر التحويل النقدي المباشر على الرقم {PHONE}.</p></div>
           </div>
         </div>
       </section>
 
+      </main>
       <footer className="py-8 text-center text-sm text-muted-foreground">💚 الخير يجمعنا — جمعية الخير للجميع</footer>
     </div>
   );
