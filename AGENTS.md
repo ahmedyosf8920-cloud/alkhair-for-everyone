@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep association legal details and external portal destinations in `src/lib/association.ts` so the page and legal-detail tests share a single source of truth.
