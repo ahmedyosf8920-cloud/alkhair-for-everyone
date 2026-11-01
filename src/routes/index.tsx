@@ -64,6 +64,21 @@ const programs = [
 function Index() {
   return (
     <div dir="rtl" lang="ar" className="min-h-screen bg-background font-[Tajawal] text-foreground">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "NGO",
+            name: "جمعية الخير للجميع",
+            alternateName: "Al Khair For Everyone Association",
+            description: "جمعية أهلية في بني سويف، رقم الإشهار 2069 لسنة 2018، تعمل داخل جمهورية مصر العربية في مجالات التنمية المجتمعية والمساعدات الاجتماعية والصحية.",
+            telephone: "+201147270703",
+            areaServed: "EG",
+            address: { "@type": "PostalAddress", addressLocality: "بني سويف", addressCountry: "EG" },
+          }),
+        }}
+      />
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:right-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">تخطَّ إلى المحتوى</a>
       <header className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
