@@ -80,6 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "جمعية الخير للجميع" },
       { name: "description", content: "معاً لنشر الأمل والعطاء" },
+      { name: "google-site-verification", content: "fnPjigfOfamcn3IaQQgflGOxssDzlHv5LBmbz3atj8o" },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "جمعية الخير للجميع" },
       { property: "og:description", content: "معاً لنشر الأمل والعطاء" },
