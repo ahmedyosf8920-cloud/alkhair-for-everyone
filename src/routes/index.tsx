@@ -2,6 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Heart, Droplets, Package, ShoppingBasket, Gift, HandCoins, Phone, Truck, Smartphone, ExternalLink, ClipboardList, Users, MessageCircle, Newspaper } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { association, portals } from "@/lib/association";
+import contactImage from "@/assets/contact.png.asset.json";
+import orphanImage from "@/assets/orphan-visit.png.asset.json";
+import cashImage from "@/assets/cash-donations.png.asset.json";
+import overviewImage from "@/assets/association-overview.png.asset.json";
+import storeImage from "@/assets/donation-store.png.asset.json";
+import caseImage from "@/assets/case-portal.png.asset.json";
+import workImage from "@/assets/work-areas.png.asset.json";
+import signImage from "@/assets/association-sign.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,6 +26,15 @@ export const Route = createFileRoute("/")({
 });
 
 const PHONE = association.phone;
+const portalImages = [caseImage, storeImage];
+const portalImageAlts = [
+  "بوابة تسجيل الحالات: تقديم طلب المساعدة إلكترونياً، وإرفاق المستندات المطلوبة، ومتابعة طلب سابق.",
+  "متجر التبرعات: اختيار باب الخير، وتسجيل التبرع، ورفع إيصال التحويل، ومتابعة حالة التبرع إلكترونياً.",
+];
+
+function AssociationImage({ src, alt }: { src: string; alt: string }) {
+  return <img src={src} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full rounded-lg" />;
+}
 
 const workAreas = ["تنمية المجتمع المحلي", "المساعدات الاجتماعية", "الخدمات الصحية", "رعاية الأسرة", "رعاية الطفولة والأمومة", "الخدمات الثقافية والعلمية", "حماية البيئة", "رعاية ذوي الاحتياجات الخاصة والمعاقين", "التنظيم والإدارة", "حماية المستهلك"];
 const portalIcons = [ClipboardList, HandCoins, Users];
@@ -71,11 +88,22 @@ function Index() {
           <div><h3 className="text-xl font-bold text-primary">رؤيتنا</h3><p className="mt-3 leading-8">تحقيق التكافل الاجتماعي والتنمية المستدامة للأسر الأكثر احتياجاً في بني سويف وكافة محافظات مصر.</p></div>
           <div><h3 className="text-xl font-bold text-primary">رسالتنا</h3><p className="mt-3 leading-8">تقديم خدمات تنموية ورعاية اجتماعية وصحية متميزة ومباشرة بشفافية ومصداقية.</p></div>
         </div>
+        <div className="mt-10 grid items-start gap-8 md:grid-cols-2">
+          <figure>
+            <AssociationImage src={overviewImage.url} alt="تصميم تعريفي لجمعية الخير للجميع يعرض الإطعام والمساعدات العينية والنقدية ووصلات المياه والإعمار والعلاج وتجهيز العرائس ومعارض الملابس." />
+            <figcaption className="mt-3 text-sm leading-7 text-muted-foreground">تنبيه: رقم الهاتف ورمز الاستجابة السريعة داخل هذا التصميم غير معتمدين للتواصل أو التبرع. الرقم المعتمد هو <bdi>{PHONE}</bdi>.</figcaption>
+          </figure>
+          <figure>
+            <AssociationImage src={signImage.url} alt="صورة لافتة باسم جمعية الخير للجميع تعرض مجالات العمل ورقم الهاتف والكاش 01147270703." />
+            <figcaption className="mt-3 text-sm leading-7 text-muted-foreground">تنبيه: بيانات الإشهار المطبوعة على اللافتة تختلف عن البيانات المعتمدة: رقم الإشهار {association.registrationNumber} لسنة {association.registrationYear}.</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section id="work-areas" aria-labelledby="work-heading" className="bg-secondary">
         <div className="mx-auto max-w-6xl px-5 py-16">
           <h2 id="work-heading" className="text-3xl font-extrabold">مجالات العمل</h2>
+          <div className="mt-8"><AssociationImage src={workImage.url} alt="مجالات عمل الجمعية: تنمية المجتمع والمساعدات الاجتماعية والخدمات الثقافية والعلمية ورعاية الأسرة والطفولة والأمومة والخدمات الصحية وحماية البيئة ورعاية ذوي الاحتياجات الخاصة والتنظيم والإدارة وحماية المستهلك. للتواصل 01147270703." /></div>
           <ul className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
             {workAreas.map((area) => <li key={area} className="flex items-start gap-3 border-b border-primary/20 py-4 font-bold leading-7"><Heart aria-hidden="true" className="mt-1 size-4 shrink-0 text-primary" /><span>{area}</span></li>)}
           </ul>
@@ -88,6 +116,7 @@ function Index() {
           {portals.map((portal, index) => {
             const Icon = portalIcons[index] ?? ExternalLink;
             return <article key={portal.href} className="flex flex-col rounded-lg border bg-card p-6">
+              {portalImages[index] && <div className="mb-5"><AssociationImage src={portalImages[index].url} alt={portalImageAlts[index] ?? portal.title} /></div>}
               <Icon aria-hidden="true" className="mb-5 size-7 text-primary" />
               <h3 className="text-xl font-bold">{portal.title}</h3>
               <p className="mb-6 mt-3 leading-7 text-muted-foreground">{portal.description}</p>
@@ -104,6 +133,7 @@ function Index() {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {programs.map((p) => (
             <article key={p.title} className="rounded-2xl border bg-card p-7 shadow-sm">
+              {p.icon === HandCoins && <div className="mb-5"><AssociationImage src={cashImage.url} alt="دعوة للتبرعات النقدية لجمعية الخير للجميع، مع صندوق تبرعات ورقم التواصل 01147270703؛ عطاؤكم يصنع فرقاً ويزرع الأمل في قلوب المحتاجين." /></div>}
               <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary"><p.icon aria-hidden="true" /></div>
               <h3 className="mb-3 text-lg font-bold">{p.title}</h3>
               <p className="mb-4 text-sm leading-7 text-muted-foreground">{p.text}</p>
@@ -119,7 +149,7 @@ function Index() {
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <h2 id="news-heading" className="text-3xl font-extrabold">مقالات وأخبار</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {news.map((article) => <article key={article.title} className="rounded-lg border bg-card p-7"><Newspaper aria-hidden="true" className="mb-5 text-primary" /><h3 className="text-xl font-bold leading-8">{article.title}</h3><p className="mt-4 leading-8 text-muted-foreground">{article.summary}</p></article>)}
+            {news.map((article, index) => <article key={article.title} className="rounded-lg border bg-card p-7">{index === 0 && <div className="mb-5"><AssociationImage src={orphanImage.url} alt="تصميم زيارة دار الأيتام: متطوع يشارك الأطفال لحظات الفرح، مع دعوة لدعمهم نفسياً ومعنوياً وتوفير احتياجاتهم الأساسية، ورقم التبرع والاستفسار 01147270703." /></div>}<Newspaper aria-hidden="true" className="mb-5 text-primary" /><h3 className="text-xl font-bold leading-8">{article.title}</h3><p className="mt-4 leading-8 text-muted-foreground">{article.summary}</p></article>)}
           </div>
         </div>
       </section>
@@ -127,6 +157,7 @@ function Index() {
       <section id="donate" className="bg-secondary">
         <div className="mx-auto max-w-4xl px-5 py-20 text-center">
           <h2 className="text-3xl font-extrabold">آليات التواصل والتبرع</h2>
+          <div className="mt-8"><AssociationImage src={contactImage.url} alt="بطاقة جمعية الخير للجميع للتبرع أو الاستفسار على الرقم 01147270703." /></div>
           <a href={`tel:${PHONE}`} className="mt-6 inline-flex items-center gap-2 text-3xl font-extrabold text-primary" dir="ltr"><Phone aria-hidden="true" /> <span aria-label="اتصل بالرقم">{PHONE}</span></a>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <Button asChild className="min-h-11 focus-visible:ring-4"><a href={association.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب (تفتح في نافذة جديدة)"><MessageCircle aria-hidden="true" />تواصل عبر واتساب<ExternalLink aria-hidden="true" /></a></Button>
