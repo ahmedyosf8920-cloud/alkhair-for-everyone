@@ -10,6 +10,13 @@ import storeImage from "@/assets/donation-store.png.asset.json";
 import caseImage from "@/assets/case-portal.png.asset.json";
 import workImage from "@/assets/work-areas.png.asset.json";
 import signImage from "@/assets/association-sign.png.asset.json";
+import cartonsImage from "@/assets/cartons-distribution.png.asset.json";
+import waterImage from "@/assets/water-housing.png.asset.json";
+import cashImage2 from "@/assets/cash-donations-2.png.asset.json";
+import volunteerImage from "@/assets/volunteer-portal.png.asset.json";
+import hospitalImage from "@/assets/hospital-57357.png.asset.json";
+import blanketsImage from "@/assets/blankets.png.asset.json";
+import adhiyaImage from "@/assets/adhiya.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,10 +33,11 @@ export const Route = createFileRoute("/")({
 });
 
 const PHONE = association.phone;
-const portalImages = [caseImage, storeImage];
+const portalImages = [caseImage, storeImage, volunteerImage];
 const portalImageAlts = [
   "بوابة تسجيل الحالات: تقديم طلب المساعدة إلكترونياً، وإرفاق المستندات المطلوبة، ومتابعة طلب سابق.",
   "متجر التبرعات: اختيار باب الخير، وتسجيل التبرع، ورفع إيصال التحويل، ومتابعة حالة التبرع إلكترونياً.",
+  "تسجيل المتطوعين: الانضمام إلى فريق المتطوعين في جمعية الخير للجميع للمساهمة في خدمة المجتمع ومساعدة مستحقينا.",
 ];
 
 function AssociationImage({ src, alt }: { src: string; alt: string }) {
