@@ -17,6 +17,7 @@ import volunteerImage from "@/assets/volunteer-portal.png.asset.json";
 import hospitalImage from "@/assets/hospital-57357.png.asset.json";
 import blanketsImage from "@/assets/blankets.png.asset.json";
 import adhiyaImage from "@/assets/adhiya.png.asset.json";
+import logoImage from "@/assets/association-logo.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -66,7 +67,10 @@ function Index() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:right-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">تخطَّ إلى المحتوى</a>
       <header className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-          <span className="text-xl font-extrabold text-primary">جمعية الخير للجميع</span>
+          <span className="flex items-center gap-3">
+            <img src={logoImage.url} alt="" className="h-10 w-auto rounded" />
+            <span className="text-xl font-extrabold text-primary">جمعية الخير للجميع</span>
+          </span>
           <a href={`tel:${PHONE}`} className="rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary px-5 py-2 text-sm font-bold text-primary-foreground">تبرّع الآن</a>
         </div>
       </header>
@@ -74,6 +78,9 @@ function Index() {
       <main id="main" tabIndex={-1}>
       <section className="bg-[image:var(--gradient-hero)] text-primary-foreground">
         <div className="mx-auto max-w-6xl px-5 py-24 text-center">
+          <div className="mx-auto mb-8 max-w-md rounded-2xl bg-card p-6 shadow-lg">
+            <img src={logoImage.url} alt="شعار جمعية الخير للجميع: لهب أخضر وذهبي داخل ورقة" className="block h-auto w-full" />
+          </div>
           <p className="mb-4 font-bold text-accent">الخير يجمعنا</p>
           <h1 className="text-4xl font-extrabold leading-tight md:text-6xl">معاً لنشر الأمل والعطاء</h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg opacity-90">معاً لدعم صحة أطفالنا وإعمار بيوتنا ورسم الأمل للجميع.</p>
