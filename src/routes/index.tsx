@@ -141,7 +141,7 @@ function Index() {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {programs.map((p) => (
             <article key={p.title} className="rounded-2xl border bg-card p-7 shadow-sm">
-              {p.icon === HandCoins && <div className="mb-5"><AssociationImage src={cashImage.url} alt="دعوة للتبرعات النقدية لجمعية الخير للجميع، مع صندوق تبرعات ورقم التواصل 01147270703؛ عطاؤكم يصنع فرقاً ويزرع الأمل في قلوب المحتاجين." /></div>}
+              {p.images && <div className="mb-5 space-y-4">{p.images.map((img) => <AssociationImage key={img.src} src={img.src} alt={img.alt} />)}</div>}
               <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary"><p.icon aria-hidden="true" /></div>
               <h3 className="mb-3 text-lg font-bold">{p.title}</h3>
               <p className="mb-4 text-sm leading-7 text-muted-foreground">{p.text}</p>
