@@ -1,11 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Heart, Droplets, Package, ShoppingBasket, Gift, HandCoins, Phone, Truck, Smartphone } from "lucide-react";
+import { Heart, Droplets, Package, ShoppingBasket, Gift, HandCoins, Phone, Truck, Smartphone, ExternalLink, ClipboardList, Users, MessageCircle, Newspaper } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { association, portals } from "@/lib/association";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "جمعية الخير للجميع | معاً لنشر الأمل والعطاء" },
-      { name: "description", content: "جمعية الخير للجميع: دعم أطفال 57357، وصلات مياه، كراتين الخير، الأضاحي والتبرعات العينية والنقدية." },
+      { name: "description", content: "جمعية الخير للجميع ببني سويف، مشهرة برقم 2069 لسنة 2018. تعرف على رؤيتنا ومجالات العمل والأخبار وبوابات طلب المساعدة والتبرع والتطوع داخل مصر." },
       { property: "og:title", content: "جمعية الخير للجميع" },
       { property: "og:description", content: "معاً لنشر الأمل والعطاء. تواصل وتبرع: 01147270703" },
       { property: "og:type", content: "website" },
@@ -15,7 +17,14 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const PHONE = "01147270703";
+const PHONE = association.phone;
+
+const workAreas = ["تنمية المجتمع المحلي", "المساعدات الاجتماعية", "الخدمات الصحية", "رعاية الأسرة", "رعاية الطفولة والأمومة", "الخدمات الثقافية والعلمية", "حماية البيئة", "رعاية ذوي الاحتياجات الخاصة والمعاقين", "التنظيم والإدارة", "حماية المستهلك"];
+const portalIcons = [ClipboardList, HandCoins, Users];
+const news = [
+  { title: "زيارة دار الأيتام.. رحلة أمل تسعد قلوبهم وترسم البسمة", summary: "من خلال الزيارات الدورية لدار الأيتام، تقدم الجمعية الدعم النفسي والمعنوي للأطفال، وتساهم في توفير احتياجاتهم الأساسية. وتمنحهم الأنشطة التفاعلية والمشاركة لحظات من الفرح والأمل وترسم البسمة على وجوههم." },
+  { title: "تمكين ذوي الهمم والأسر الأكثر احتياجاً ببني سويف", summary: "تسعى الجمعية إلى تمكين ذوي الهمم والأسر الأكثر احتياجاً في بني سويف عبر كفالة الأسرة، والمساهمة في توفير الأجهزة التعويضية والدعم الطبي، بما يخفف الأعباء ويعزز الرعاية والحياة الكريمة." },
+];
 
 const programs = [
   { icon: Heart, title: "زيارة مستشفى 57357.. الأمل يستحق الدعم", text: "وراء كل طفل حكاية صبر وبطولة. نظّمت الجمعية زيارة ميدانية لمستشفى 57357 للوقوف بجانب أبطال الأمل ومشاركتهم لحظات الدعم النفسي والمعنوي.", points: ["تقديم الدعم المعنوي بإهداء الألعاب والهدايا الرمزية للأطفال.", "تعزيز التكافل المجتمعي خلف أبطالنا الصغار وعائلاتهم.", "صنع الفارق: كل مساهمة رسالة حب وأمل."] },
@@ -50,6 +59,46 @@ function Index() {
         </div>
       </section>
 
+      <section id="about" aria-labelledby="about-heading" className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+        <h2 id="about-heading" className="text-3xl font-extrabold">عن جمعية الخير للجميع</h2>
+        <p className="mt-5 max-w-3xl text-lg leading-8">جمعية أهلية في {association.location}، رقم الإشهار {association.registrationNumber} لسنة {association.registrationYear}، تعمل داخل {association.operatingCountry} فقط.</p>
+        <dl className="mt-8 grid gap-6 border-y py-6 sm:grid-cols-3">
+          <div><dt className="text-sm text-muted-foreground">رقم الإشهار</dt><dd className="mt-2 text-xl font-bold">{association.registrationNumber} لسنة {association.registrationYear}</dd></div>
+          <div><dt className="text-sm text-muted-foreground">التأسيس والإشهار</dt><dd className="mt-2 text-xl font-bold">{association.foundedYear}</dd></div>
+          <div><dt className="text-sm text-muted-foreground">نطاق العمل</dt><dd className="mt-2 text-xl font-bold">داخل مصر فقط</dd></div>
+        </dl>
+        <div className="mt-8 grid gap-8 md:grid-cols-2">
+          <div><h3 className="text-xl font-bold text-primary">رؤيتنا</h3><p className="mt-3 leading-8">تحقيق التكافل الاجتماعي والتنمية المستدامة للأسر الأكثر احتياجاً في بني سويف وكافة محافظات مصر.</p></div>
+          <div><h3 className="text-xl font-bold text-primary">رسالتنا</h3><p className="mt-3 leading-8">تقديم خدمات تنموية ورعاية اجتماعية وصحية متميزة ومباشرة بشفافية ومصداقية.</p></div>
+        </div>
+      </section>
+
+      <section id="work-areas" aria-labelledby="work-heading" className="bg-secondary">
+        <div className="mx-auto max-w-6xl px-5 py-16">
+          <h2 id="work-heading" className="text-3xl font-extrabold">مجالات العمل</h2>
+          <ul className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+            {workAreas.map((area) => <li key={area} className="flex items-start gap-3 border-b border-primary/20 py-4 font-bold leading-7"><Heart aria-hidden="true" className="mt-1 size-4 shrink-0 text-primary" /><span>{area}</span></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section id="portals" aria-labelledby="portals-heading" className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+        <h2 id="portals-heading" className="text-3xl font-extrabold">البوابات الخارجية</h2>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {portals.map((portal, index) => {
+            const Icon = portalIcons[index] ?? ExternalLink;
+            return <article key={portal.href} className="flex flex-col rounded-lg border bg-card p-6">
+              <Icon aria-hidden="true" className="mb-5 size-7 text-primary" />
+              <h3 className="text-xl font-bold">{portal.title}</h3>
+              <p className="mb-6 mt-3 leading-7 text-muted-foreground">{portal.description}</p>
+              <Button asChild className="mt-auto h-auto min-h-11 whitespace-normal py-3 focus-visible:ring-4">
+                <a href={portal.href} target="_blank" rel="noopener noreferrer" aria-label={`${portal.title} (تفتح في نافذة جديدة)`}>{portal.title}<ExternalLink aria-hidden="true" /></a>
+              </Button>
+            </article>;
+          })}
+        </div>
+      </section>
+
       <section id="programs" className="mx-auto max-w-6xl px-5 py-20">
         <h2 className="mb-12 text-center text-3xl font-extrabold">مبادراتنا</h2>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -66,19 +115,33 @@ function Index() {
         </div>
       </section>
 
-      <section id="donate" className="bg-secondary">
-        <div className="mx-auto max-w-4xl px-5 py-20 text-center">
-          <h2 className="text-3xl font-extrabold">آليات التواصل والتبرع</h2>
-          <a href={`tel:${PHONE}`} className="mt-6 inline-flex items-center gap-2 text-3xl font-extrabold text-primary" dir="ltr"><Phone aria-hidden="true" /> <span aria-label="اتصل بالرقم">{PHONE}</span></a>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 text-right">
-            <div className="rounded-2xl bg-card p-7"><Truck className="mb-3 text-primary" aria-hidden="true" /><h3 className="font-bold">خدمة المندوب</h3><p className="mt-2 text-sm text-muted-foreground">يصلك مندوب الجمعية حتى باب المنزل لاستلام التبرعات العينية أو النقدية.</p></div>
-            <div className="rounded-2xl bg-card p-7"><Smartphone className="mb-3 text-primary" aria-hidden="true" /><h3 className="font-bold">التبرع الكاش</h3><p className="mt-2 text-sm text-muted-foreground">عبر التحويل النقدي المباشر على الرقم {PHONE}.</p></div>
+      <section id="news" aria-labelledby="news-heading" className="border-t">
+        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+          <h2 id="news-heading" className="text-3xl font-extrabold">مقالات وأخبار</h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {news.map((article) => <article key={article.title} className="rounded-lg border bg-card p-7"><Newspaper aria-hidden="true" className="mb-5 text-primary" /><h3 className="text-xl font-bold leading-8">{article.title}</h3><p className="mt-4 leading-8 text-muted-foreground">{article.summary}</p></article>)}
           </div>
         </div>
       </section>
 
+      <section id="donate" className="bg-secondary">
+        <div className="mx-auto max-w-4xl px-5 py-20 text-center">
+          <h2 className="text-3xl font-extrabold">آليات التواصل والتبرع</h2>
+          <a href={`tel:${PHONE}`} className="mt-6 inline-flex items-center gap-2 text-3xl font-extrabold text-primary" dir="ltr"><Phone aria-hidden="true" /> <span aria-label="اتصل بالرقم">{PHONE}</span></a>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <Button asChild className="min-h-11 focus-visible:ring-4"><a href={association.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب (تفتح في نافذة جديدة)"><MessageCircle aria-hidden="true" />تواصل عبر واتساب<ExternalLink aria-hidden="true" /></a></Button>
+            <Button asChild variant="outline" className="min-h-11 focus-visible:ring-4"><a href={`tel:${PHONE}`}><Truck aria-hidden="true" />طلب مندوب للمنزل</a></Button>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 text-right">
+            <div className="rounded-2xl bg-card p-7"><Truck className="mb-3 text-primary" aria-hidden="true" /><h3 className="font-bold">خدمة المندوب</h3><p className="mt-2 text-sm text-muted-foreground">يصلك مندوب الجمعية حتى باب المنزل لاستلام التبرعات العينية أو النقدية.</p></div>
+            <div className="rounded-2xl bg-card p-7"><Smartphone className="mb-3 text-primary" aria-hidden="true" /><h3 className="font-bold">محفظة الكاش والتبرع</h3><p className="mt-2 text-sm text-muted-foreground">عبر التحويل النقدي المباشر على الرقم <bdi>{PHONE}</bdi>، وهو رقم الهاتف وواتساب أيضاً.</p></div>
+          </div>
+          <p className="mt-8 text-sm text-muted-foreground">مجتمع الجمعية على فيسبوك: أكثر من 12 ألف متابع، وفقاً للمحتوى التعريفي.</p>
+        </div>
+      </section>
+
       </main>
-      <footer className="py-8 text-center text-sm text-muted-foreground">💚 الخير يجمعنا — جمعية الخير للجميع</footer>
+      <footer className="px-5 py-8 text-center text-sm leading-7 text-muted-foreground"><p>💚 الخير يجمعنا — جمعية الخير للجميع</p><p>جمعية أهلية في بني سويف · رقم الإشهار {association.registrationNumber} لسنة {association.registrationYear} · تعمل داخل مصر فقط</p></footer>
     </div>
   );
 }
