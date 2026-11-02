@@ -12,22 +12,25 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { SiteHeader, SiteFooter } from "@/components/site/parts";
+import { association, SITE_URL } from "@/lib/association";
+import "@/lib/sitemap";
 
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">الصفحة غير موجودة</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          الصفحة التي تبحث عنها غير موجودة أو تم نقلها.
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            العودة للرئيسية
           </Link>
         </div>
       </div>
@@ -81,12 +84,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "جمعية الخير للجميع" },
       { name: "description", content: "معاً لنشر الأمل والعطاء" },
       { name: "google-site-verification", content: "fnPjigfOfamcn3IaQQgflGOxssDzlHv5LBmbz3atj8o" },
-      { name: "author", content: "Lovable" },
       { property: "og:title", content: "جمعية الخير للجميع" },
       { property: "og:description", content: "معاً لنشر الأمل والعطاء" },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "جمعية الخير للجميع" },
+      { property: "og:locale", content: "ar_EG" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -96,7 +99,29 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "NGO",
+          name: association.name,
+          alternateName: "Al Khair For Everyone Association",
+          url: SITE_URL + "/",
+          logo: SITE_URL + "/favicon.png",
+          description: "جمعية أهلية في بني سويف، رقم الإشهار 2069 لسنة 2018، تعمل داخل جمهورية مصر العربية في مجالات التنمية المجتمعية والمساعدات الاجتماعية والصحية.",
+          telephone: "+201147270703",
+          areaServed: "EG",
+          address: { "@type": "PostalAddress", addressLocality: "كوم أبو خلاد، مركز ناصر", addressRegion: "بني سويف", addressCountry: "EG" },
+          openingHoursSpecification: [
+            { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], opens: "09:00", closes: "17:00" },
+            { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday", opens: "00:00", closes: "23:59" },
+          ],
+        }),
+      },
+    ],
   }),
+  staticData: { sitemap: false },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -123,7 +148,14 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div dir="rtl" lang="ar" className="min-h-screen bg-background font-[Tajawal] text-foreground">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:right-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">تخطَّ إلى المحتوى</a>
+        <SiteHeader />
+        <main id="main" tabIndex={-1}>
+          <Outlet />
+        </main>
+        <SiteFooter />
+      </div>
     </QueryClientProvider>
   );
 }
