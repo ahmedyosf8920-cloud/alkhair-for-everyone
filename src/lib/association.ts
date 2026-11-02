@@ -1,12 +1,18 @@
 export const association = {
+  name: "جمعية الخير للجميع",
   registrationNumber: 2069,
   foundedYear: 2018,
   registrationYear: 2018,
   location: "بني سويف",
+  center: "ناصر",
+  village: "كوم أبو خلاد",
   operatingCountry: "جمهورية مصر العربية",
   phone: "01147270703",
   whatsappUrl: "https://wa.me/201147270703",
+  visitingHours: "السبت إلى الخميس من 9:00 صباحاً إلى 5:00 مساءً، ويوم الجمعة متاح طوال اليوم.",
 };
+
+export const SITE_URL = "https://alkhair-for-everyone.lovable.app";
 
 export const portals = [
   {
