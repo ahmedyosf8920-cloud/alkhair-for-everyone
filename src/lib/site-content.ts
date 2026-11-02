@@ -48,6 +48,6 @@ export const activities: Activity[] = [
 export type Article = { slug: string; title: string; summary: string; image?: SiteImage; related: string[] };
 
 export const articles: Article[] = [
-  { slug: "orphanage-visit-journey-of-hope", title: "زيارة دار الأيتام.. رحلة أمل تسعد قلوبهم وترسم البسمة", summary: "من خلال الزيارات الدورية لدار الأيتام، تقدم الجمعية الدعم النفسي والمعنوي للأطفال، وتساهم في توفير احتياجاتهم الأساسية. وتمنحهم الأنشطة التفاعلية والمشاركة لحظات من الفرح والأمل وترسم البسمة على وجوههم.", image: activities[0].images[0], related: ["orphanage-visit"] },
+  { slug: "orphanage-visit-journey-of-hope", title: "زيارة دار الأيتام.. رحلة أمل تسعد قلوبهم وترسم البسمة", summary: "من خلال الزيارات الدورية لدار الأيتام، تقدم الجمعية الدعم النفسي والمعنوي للأطفال، وتساهم في توفير احتياجاتهم الأساسية. وتمنحهم الأنشطة التفاعلية والمشاركة لحظات من الفرح والأمل وترسم البسمة على وجوههم.", image: activities[0]!.images[0]!, related: ["orphanage-visit"] },
   { slug: "empowering-people-of-determination", title: "تمكين ذوي الهمم والأسر الأكثر احتياجاً ببني سويف", summary: "تسعى الجمعية إلى تمكين ذوي الهمم والأسر الأكثر احتياجاً في بني سويف عبر كفالة الأسرة، والمساهمة في توفير الأجهزة التعويضية والدعم الطبي، بما يخفف الأعباء ويعزز الرعاية والحياة الكريمة.", related: ["cash-donations", "in-kind-donations"] },
 ];
