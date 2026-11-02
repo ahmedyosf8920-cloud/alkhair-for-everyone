@@ -10,154 +10,33 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as DonateRouteImport } from './routes/donate'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as VolunteerRouteImport } from './routes/volunteer'
-import { Route as ActivitiesIndexRouteImport } from './routes/activities.index'
-import { Route as ActivitiesSlugRouteImport } from './routes/activities.$slug'
-import { Route as NewsIndexRouteImport } from './routes/news.index'
-import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DonateRoute = DonateRouteImport.update({
-  id: '/donate',
-  path: '/donate',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const VolunteerRoute = VolunteerRouteImport.update({
-  id: '/volunteer',
-  path: '/volunteer',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ActivitiesIndexRoute = ActivitiesIndexRouteImport.update({
-  id: '/activities/',
-  path: '/activities/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ActivitiesSlugRoute = ActivitiesSlugRouteImport.update({
-  id: '/activities/$slug',
-  path: '/activities/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NewsIndexRoute = NewsIndexRouteImport.update({
-  id: '/news/',
-  path: '/news/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NewsSlugRoute = NewsSlugRouteImport.update({
-  id: '/news/$slug',
-  path: '/news/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/contact': typeof ContactRoute
-  '/donate': typeof DonateRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/volunteer': typeof VolunteerRoute
-  '/activities/$slug': typeof ActivitiesSlugRoute
-  '/news/$slug': typeof NewsSlugRoute
-  '/activities/': typeof ActivitiesIndexRoute
-  '/news/': typeof NewsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/contact': typeof ContactRoute
-  '/donate': typeof DonateRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/volunteer': typeof VolunteerRoute
-  '/activities/$slug': typeof ActivitiesSlugRoute
-  '/news/$slug': typeof NewsSlugRoute
-  '/activities': typeof ActivitiesIndexRoute
-  '/news': typeof NewsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/contact': typeof ContactRoute
-  '/donate': typeof DonateRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/volunteer': typeof VolunteerRoute
-  '/activities/$slug': typeof ActivitiesSlugRoute
-  '/news/$slug': typeof NewsSlugRoute
-  '/activities/': typeof ActivitiesIndexRoute
-  '/news/': typeof NewsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/about'
-    | '/contact'
-    | '/donate'
-    | '/sitemap.xml'
-    | '/volunteer'
-    | '/activities/$slug'
-    | '/news/$slug'
-    | '/activities/'
-    | '/news/'
+  fullPaths: '/'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/about'
-    | '/contact'
-    | '/donate'
-    | '/sitemap.xml'
-    | '/volunteer'
-    | '/activities/$slug'
-    | '/news/$slug'
-    | '/activities'
-    | '/news'
-  id:
-    | '__root__'
-    | '/'
-    | '/about'
-    | '/contact'
-    | '/donate'
-    | '/sitemap.xml'
-    | '/volunteer'
-    | '/activities/$slug'
-    | '/news/$slug'
-    | '/activities/'
-    | '/news/'
+  to: '/'
+  id: '__root__' | '/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
-  ContactRoute: typeof ContactRoute
-  DonateRoute: typeof DonateRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  VolunteerRoute: typeof VolunteerRoute
-  ActivitiesSlugRoute: typeof ActivitiesSlugRoute
-  NewsSlugRoute: typeof NewsSlugRoute
-  ActivitiesIndexRoute: typeof ActivitiesIndexRoute
-  NewsIndexRoute: typeof NewsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -169,83 +48,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/donate': {
-      id: '/donate'
-      path: '/donate'
-      fullPath: '/donate'
-      preLoaderRoute: typeof DonateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/volunteer': {
-      id: '/volunteer'
-      path: '/volunteer'
-      fullPath: '/volunteer'
-      preLoaderRoute: typeof VolunteerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/activities/': {
-      id: '/activities/'
-      path: '/activities'
-      fullPath: '/activities/'
-      preLoaderRoute: typeof ActivitiesIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/activities/$slug': {
-      id: '/activities/$slug'
-      path: '/activities/$slug'
-      fullPath: '/activities/$slug'
-      preLoaderRoute: typeof ActivitiesSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/news/': {
-      id: '/news/'
-      path: '/news'
-      fullPath: '/news/'
-      preLoaderRoute: typeof NewsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/news/$slug': {
-      id: '/news/$slug'
-      path: '/news/$slug'
-      fullPath: '/news/$slug'
-      preLoaderRoute: typeof NewsSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
-  ContactRoute: ContactRoute,
-  DonateRoute: DonateRoute,
-  SitemapDotxmlRoute: SitemapDotxmlRoute,
-  VolunteerRoute: VolunteerRoute,
-  ActivitiesSlugRoute: ActivitiesSlugRoute,
-  NewsSlugRoute: NewsSlugRoute,
-  ActivitiesIndexRoute: ActivitiesIndexRoute,
-  NewsIndexRoute: NewsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
