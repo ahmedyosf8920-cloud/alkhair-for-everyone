@@ -22,12 +22,35 @@ import logoImage from "@/assets/association-logo.jpg.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "جمعية الخير للجميع | معاً لنشر الأمل والعطاء" },
-      { name: "description", content: "جمعية الخير للجميع ببني سويف، مشهرة برقم 2069 لسنة 2018. تعرف على رؤيتنا ومجالات العمل والأخبار وبوابات طلب المساعدة والتبرع والتطوع داخل مصر." },
-      { property: "og:title", content: "جمعية الخير للجميع" },
-      { property: "og:description", content: "معاً لنشر الأمل والعطاء. تواصل وتبرع: 01147270703" },
+      { title: "جمعية الخير للجميع بني سويف | كوم أبو خلاد - مركز ناصر" },
+      { name: "description", content: "جمعية الخير للجميع بكوم أبو خلاد، مركز ناصر، بني سويف، مشهرة برقم 2069 لسنة 2018. مساعدات خيرية وتبرعات وكفالة أسر وتطوع. للتواصل وواتساب: 01147270703." },
+      { property: "og:title", content: "جمعية الخير للجميع بني سويف" },
+      { property: "og:description", content: "جمعية خيرية بكوم أبو خلاد، مركز ناصر، بني سويف. معاً لنشر الأمل والعطاء. للتبرع والتواصل: 01147270703" },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://alkhair-for-everyone.lovable.app/" },
+      { property: "og:locale", content: "ar_EG" },
+      { property: "og:site_name", content: "جمعية الخير للجميع" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "جمعية الخير للجميع بني سويف" },
+      { name: "twitter:description", content: "جمعية خيرية بكوم أبو خلاد، مركز ناصر، بني سويف. للتبرع والتواصل: 01147270703" },
+    ],
+    links: [{ rel: "canonical", href: "https://alkhair-for-everyone.lovable.app/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "NGO",
+          name: "جمعية الخير للجميع",
+          alternateName: "Al Khair For Everyone Association",
+          url: "https://alkhair-for-everyone.lovable.app/",
+          description: "جمعية أهلية بكوم أبو خلاد، مركز ناصر، بني سويف، رقم الإشهار 2069 لسنة 2018، تعمل داخل جمهورية مصر العربية في التنمية المجتمعية والمساعدات الاجتماعية والصحية.",
+          telephone: "+201147270703",
+          areaServed: "EG",
+          address: { "@type": "PostalAddress", streetAddress: "كوم أبو خلاد", addressLocality: "مركز ناصر", addressRegion: "بني سويف", addressCountry: "EG" },
+          contactPoint: { "@type": "ContactPoint", telephone: "+201147270703", contactType: "customer support", availableLanguage: "ar" },
+        }),
+      },
     ],
   }),
   component: Index,
@@ -64,21 +87,6 @@ const programs = [
 function Index() {
   return (
     <div dir="rtl" lang="ar" className="min-h-screen bg-background font-[Tajawal] text-foreground">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "NGO",
-            name: "جمعية الخير للجميع",
-            alternateName: "Al Khair For Everyone Association",
-            description: "جمعية أهلية في بني سويف، رقم الإشهار 2069 لسنة 2018، تعمل داخل جمهورية مصر العربية في مجالات التنمية المجتمعية والمساعدات الاجتماعية والصحية.",
-            telephone: "+201147270703",
-            areaServed: "EG",
-            address: { "@type": "PostalAddress", addressLocality: "بني سويف", addressCountry: "EG" },
-          }),
-        }}
-      />
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:right-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">تخطَّ إلى المحتوى</a>
       <header className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
