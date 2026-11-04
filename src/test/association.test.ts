@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { association } from "@/lib/association";
+import { association, portals } from "@/lib/association";
 
 describe("Association legal details", () => {
   it("uses registration number 2069", () => {
@@ -13,5 +13,8 @@ describe("Association legal details", () => {
   });
   it("operates in Egypt", () => {
     expect(association.operatingCountry).toBe("جمهورية مصر العربية");
+  });
+  it("keeps case registration on the existing external portal", () => {
+    expect(portals[0]?.href).toBe("https://ahmedyosf8920-cloud.github.io/jameih.-/portal.html");
   });
 });

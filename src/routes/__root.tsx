@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { SiteShell } from "@/components/association/site-shell";
 
 function NotFoundComponent() {
   return (
@@ -78,15 +79,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "جمعية الخير للجميع" },
-      { name: "description", content: "معاً لنشر الأمل والعطاء" },
       { name: "google-site-verification", content: "fnPjigfOfamcn3IaQQgflGOxssDzlHv5LBmbz3atj8o" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "جمعية الخير للجميع" },
-      { property: "og:description", content: "معاً لنشر الأمل والعطاء" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -123,7 +118,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <SiteShell><Outlet /></SiteShell>
     </QueryClientProvider>
   );
 }

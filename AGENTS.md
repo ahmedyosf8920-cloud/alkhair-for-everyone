@@ -11,3 +11,4 @@
 
 - Keep association legal details and external portal destinations in `src/lib/association.ts` so the page and legal-detail tests share a single source of truth.
 - Store uploaded association images as CDN asset pointers and render them uncropped with Arabic alternative text; flag conflicting printed details beside the image so approved association data remains authoritative.
+- Render shared navigation and footer in the root shell, reuse association content sections on leaf routes, and generate per-page metadata through a shared SEO helper to keep canonicals unique.
