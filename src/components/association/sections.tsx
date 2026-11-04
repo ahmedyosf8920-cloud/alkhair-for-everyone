@@ -49,14 +49,14 @@ const programs = [
 
 export function HomeBanner() { return (
       <section className="bg-[image:var(--gradient-hero)] text-primary-foreground">
-        <div className="mx-auto max-w-6xl px-5 py-24 text-center">
-          <div className="mx-auto mb-8 max-w-md rounded-2xl bg-card p-6 shadow-lg">
+        <div className="mx-auto max-w-6xl px-5 py-8 text-center md:py-24">
+          <div className="mx-auto mb-5 max-w-48 rounded-2xl bg-card p-4 shadow-lg md:mb-8 md:max-w-md md:p-6">
             <img src={logoImage.url} fetchPriority="high" alt="شعار جمعية الخير للجميع: لهب أخضر وذهبي داخل ورقة" className="block h-auto w-full" />
           </div>
-          <p className="mb-4 font-bold text-accent">الخير يجمعنا</p>
-          <h1 className="text-4xl font-extrabold leading-tight md:text-6xl">معاً لنشر الأمل والعطاء</h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg opacity-90">معاً لدعم صحة أطفالنا وإعمار بيوتنا ورسم الأمل للجميع.</p>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <p className="mb-3 font-bold text-accent md:mb-4">الخير يجمعنا</p>
+          <h1 className="text-3xl font-extrabold leading-tight md:text-6xl">معاً لنشر الأمل والعطاء</h1>
+          <p className="mx-auto mt-4 max-w-2xl text-lg opacity-90 md:mt-6">معاً لدعم صحة أطفالنا وإعمار بيوتنا ورسم الأمل للجميع.</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3 md:mt-10">
             <Link to="/contact" className="rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-2 bg-accent px-7 py-3 font-bold text-accent-foreground">طرق التبرع</Link>
             <Link to="/activities" className="rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-2 border border-primary-foreground/40 px-7 py-3 font-bold">مبادراتنا</Link>
           </div>
