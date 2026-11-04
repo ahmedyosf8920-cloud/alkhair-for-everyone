@@ -1,0 +1,48 @@
+import { association } from "@/lib/association";
+
+export const siteUrl = "https://alkhair-for-everyone.lovable.app";
+export const publicPages = [
+  { path: "/", label: "الرئيسية" },
+  { path: "/about", label: "من نحن" },
+  { path: "/activities", label: "أنشطة الجمعية" },
+  { path: "/news", label: "الأخبار والمقالات" },
+  { path: "/contact", label: "التواصل والتبرع" },
+] as const;
+
+export const organization = {
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "@id": `${siteUrl}/#association`,
+  name: "جمعية الخير للجميع",
+  alternateName: "Al Khair For Everyone Association",
+  url: `${siteUrl}/`,
+  description: `جمعية أهلية، رقم الإشهار ${association.registrationNumber} لسنة ${association.registrationYear}، تعمل داخل ${association.operatingCountry} فقط.`,
+  telephone: "+201147270703",
+  areaServed: "EG",
+  address: { "@type": "PostalAddress", streetAddress: "كوم أبو خلاد", addressLocality: "مركز ناصر", addressRegion: "بني سويف", addressCountry: "EG" },
+  contactPoint: { "@type": "ContactPoint", telephone: "+201147270703", contactType: "التواصل والتبرع", availableLanguage: "ar" },
+};
+
+export function pageHead(path: string, title: string, description: string, type = "WebPage") {
+  const url = `${siteUrl}${path}`;
+  return {
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: url },
+      { property: "og:locale", content: "ar_EG" },
+      { property: "og:site_name", content: "جمعية الخير للجميع" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+    ],
+    links: [{ rel: "canonical", href: url }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [organization, { "@type": type, "@id": `${url}#page`, url, name: title, description, inLanguage: "ar", about: { "@id": organization["@id"] } }],
+    }) }],
+  };
+}
