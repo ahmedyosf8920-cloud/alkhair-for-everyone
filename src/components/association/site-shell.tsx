@@ -13,13 +13,13 @@ export function SiteShell({ children }: { children: ReactNode }) {
   return <div className="min-h-screen bg-background font-[Tajawal] text-foreground">
     <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:right-4 focus:top-4 focus:z-50 focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">تخطَّ إلى المحتوى</a>
     <header className="sticky top-0 z-20 border-b bg-background/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3">
+      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 py-3 lg:flex lg:flex-wrap lg:justify-between">
         <Link to="/" className="flex min-w-0 items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring" onClick={() => setOpen(false)}>
-          <img src={logo.url} alt="" width={40} height={40} className="h-10 w-auto" />
-          <span className="text-lg font-extrabold text-primary">جمعية الخير للجميع</span>
+          <img src={logo.url} alt="" width={40} height={40} className="h-10 w-auto shrink-0" />
+          <span className="min-w-0 truncate text-lg font-extrabold text-primary">جمعية الخير للجميع</span>
         </Link>
-        <Button variant="outline" size="icon" className="lg:hidden" aria-label={open ? "إغلاق القائمة" : "فتح القائمة"} aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button>
-        <nav id="main-navigation" aria-label="القائمة الرئيسية" className={`${open ? "flex" : "hidden"} w-full flex-col gap-1 lg:flex lg:w-auto lg:flex-row lg:flex-wrap lg:items-center`}>
+        <Button variant="outline" size="icon" className="shrink-0 lg:hidden" aria-label={open ? "إغلاق القائمة" : "فتح القائمة"} aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button>
+        <nav id="main-navigation" aria-label="القائمة الرئيسية" className={`${open ? "flex" : "hidden"} col-span-2 min-w-0 w-full flex-col gap-1 lg:flex lg:w-auto lg:flex-row lg:flex-wrap lg:items-center`}>
           {publicPages.map((page) => <Button asChild variant={pathname === page.path ? "secondary" : "ghost"} key={page.path} className="justify-start focus-visible:ring-4"><Link to={page.path} aria-current={pathname === page.path ? "page" : undefined} onClick={() => setOpen(false)}>{page.label}</Link></Button>)}
           {casePortal && <Button asChild className="h-auto min-h-10 whitespace-normal focus-visible:ring-4"><a href={casePortal.href} target="_blank" rel="noopener noreferrer" aria-label="بوابة تسجيل الحالات (تفتح في نافذة جديدة)">{casePortal.title}<ExternalLink aria-hidden="true" /></a></Button>}
         </nav>
