@@ -1,10 +1,12 @@
 import { useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, X, ExternalLink } from "lucide-react";
+import { Menu, X, ExternalLink, Facebook, Instagram, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { association, portals } from "@/lib/association";
+import { association, portals, socialLinks } from "@/lib/association";
 import { publicPages } from "@/lib/seo";
 import logo from "@/assets/association-logo.jpg.asset.json";
+
+const socialIcons = { facebook: Facebook, youtube: Youtube, instagram: Instagram };
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -30,6 +32,16 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <p className="font-bold text-primary">الخير يجمعنا — جمعية الخير للجميع</p>
       <p>جمعية أهلية في بني سويف · رقم الإشهار {association.registrationNumber} لسنة {association.registrationYear} · تعمل داخل مصر فقط</p>
       <nav aria-label="روابط التذييل" className="mt-4 flex flex-wrap justify-center gap-2">{publicPages.map((page) => <Button asChild variant="link" key={page.path}><Link to={page.path}>{page.label}</Link></Button>)}</nav>
+      <nav aria-label="حسابات الجمعية على مواقع التواصل" className="mt-2 flex flex-wrap items-center justify-center gap-1">
+        {socialLinks.map(({ platform, label, href }) => {
+          const Icon = socialIcons[platform];
+          return <Button asChild variant="ghost" size="icon" key={platform} className="h-8 w-8 text-muted-foreground hover:text-primary">
+            <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (تفتح في نافذة جديدة)`}>
+              <Icon aria-hidden="true" className="size-4" />
+            </a>
+          </Button>;
+        })}
+      </nav>
     </footer>
   </div>;
 }

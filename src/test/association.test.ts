@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { association, portals } from "@/lib/association";
+import { association, portals, socialLinks } from "@/lib/association";
 import { programs } from "@/components/association/sections";
 
 describe("Association legal details", () => {
@@ -29,6 +29,16 @@ describe("Homepage initiatives", () => {
       "بطاطين وكسوة الشتاء",
       "تجهيز العرائس غير القادرات",
       "الرعاية الصحية ودعم المستشفيات",
+    ]);
+  });
+});
+
+describe("Social links", () => {
+  it("keeps the three requested profiles in order", () => {
+    expect(socialLinks.map(({ platform, href }) => [platform, href])).toEqual([
+      ["facebook", "https://www.facebook.com/share/1SKRheGhW8/"],
+      ["youtube", "https://www.youtube.com/@alkhair-lilgamee"],
+      ["instagram", "https://www.instagram.com/alkhair_lilgamee"],
     ]);
   });
 });

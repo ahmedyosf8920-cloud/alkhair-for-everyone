@@ -113,11 +113,9 @@ export function AboutSection() { return (
         <div className="mt-10 grid items-start gap-8 md:grid-cols-2">
           <figure>
             <AssociationImage src={overviewImage.url} alt="تصميم تعريفي لجمعية الخير للجميع يعرض الإطعام والمساعدات العينية والنقدية ووصلات المياه والإعمار والعلاج وتجهيز العرائس ومعارض الملابس." />
-            <figcaption className="mt-3 text-sm leading-7 text-muted-foreground">تنبيه: رقم الهاتف ورمز الاستجابة السريعة داخل هذا التصميم غير معتمدين للتواصل أو التبرع. الرقم المعتمد هو <bdi>{PHONE}</bdi>.</figcaption>
           </figure>
           <figure>
             <AssociationImage src={signImage.url} alt="صورة لافتة باسم جمعية الخير للجميع تعرض مجالات العمل ورقم الهاتف والكاش 01147270703." />
-            <figcaption className="mt-3 text-sm leading-7 text-muted-foreground">تنبيه: بيانات الإشهار المطبوعة على اللافتة تختلف عن البيانات المعتمدة: رقم الإشهار {association.registrationNumber} لسنة {association.registrationYear}.</figcaption>
           </figure>
         </div>
       </section>

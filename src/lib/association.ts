@@ -8,6 +8,12 @@ export const association = {
   whatsappUrl: "https://wa.me/201147270703",
 };
 
+export const socialLinks = [
+  { platform: "facebook", label: "فيسبوك", href: "https://www.facebook.com/share/1SKRheGhW8/" },
+  { platform: "youtube", label: "يوتيوب", href: "https://www.youtube.com/@alkhair-lilgamee" },
+  { platform: "instagram", label: "إنستجرام", href: "https://www.instagram.com/alkhair_lilgamee" },
+] as const;
+
 export const portals = [
   {
     title: "بوابة تسجيل الحالات",
