@@ -1,7 +1,9 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { Heart, Package, ShoppingBasket, Gift, HandCoins, Phone, Truck, Smartphone, ExternalLink, ClipboardList, Users, MessageCircle, Newspaper } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { association, portals } from "@/lib/association";
+import { z } from "zod";
 import contactImage from "@/assets/contact.png.asset.json";
 import orphanImage from "@/assets/orphan-visit.png.asset.json";
 import cashImage from "@/assets/cash-donations.png.asset.json";
@@ -17,6 +19,30 @@ import blanketsImage from "@/assets/blankets.png.asset.json";
 import logoImage from "@/assets/association-logo.jpg.asset.json";
 
 const PHONE = association.phone;
+export const volunteerRegistrationSchema = z.object({
+  name: z.string().trim().min(1, "اكتب الاسم.").max(100, "الاسم طويل جداً."),
+  phone: z.string().trim().min(8, "اكتب رقم موبايل صحيحاً.").max(20, "رقم الموبايل طويل جداً.").regex(/^[0-9+()\s-]+$/, "استخدم أرقاماً ورموز الهاتف فقط."),
+  location: z.string().trim().max(160, "المنطقة أو العنوان طويل جداً."),
+  age: z.string().trim().max(3, "اكتب السن بالأرقام.").regex(/^\d*$/, "اكتب السن بالأرقام فقط."),
+  availability: z.string().trim().max(240, "المهارة أو وقت التطوع طويل جداً."),
+});
+
+export type VolunteerRegistration = z.infer<typeof volunteerRegistrationSchema>;
+
+export function createVolunteerWhatsAppUrl(values: VolunteerRegistration) {
+  const validated = volunteerRegistrationSchema.parse(values);
+  const message = [
+    "السلام عليكم، أرغب في الانضمام كمتطوع/ة في جمعية الخير للجميع.",
+    `الاسم: ${validated.name}`,
+    `رقم الموبايل: ${validated.phone}`,
+    validated.location ? `المنطقة أو العنوان: ${validated.location}` : null,
+    validated.age ? `السن: ${validated.age}` : null,
+    validated.availability ? `المهارة أو وقت التطوع المتاح: ${validated.availability}` : null,
+  ].filter((line): line is string => line !== null).join("\n");
+
+  return `${association.whatsappUrl}?text=${encodeURIComponent(message)}`;
+}
+
 const portalImages = [caseImage, storeImage, volunteerImage];
 const portalImageAlts = [
   "بوابة تسجيل الحالات: تقديم طلب المساعدة إلكترونياً، وإرفاق المستندات المطلوبة، ومتابعة طلب سابق.",
@@ -179,6 +205,143 @@ export function NewsSection() { return (
         </div>
       </section>
 ); }
+
+const youtubeShorts = ["n9aWW2o8E9c", "7Whp4LTCDwE"];
+
+function LazyYouTubeShort({ videoId, index }: { videoId: string; index: number }) {
+  const frameRef = useRef<HTMLDivElement | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+
+    if (typeof IntersectionObserver !== "undefined") {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry?.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      }, { rootMargin: "0px", threshold: 0.01 });
+      observer.observe(frame);
+      return () => observer.disconnect();
+    }
+
+    const revealWhenVisible = () => {
+      const bounds = frame.getBoundingClientRect();
+      if (bounds.top < window.innerHeight && bounds.bottom >= 0 && bounds.left < window.innerWidth && bounds.right >= 0) {
+        setIsVisible(true);
+        window.removeEventListener("scroll", revealWhenVisible);
+        window.removeEventListener("resize", revealWhenVisible);
+      }
+    };
+    revealWhenVisible();
+    window.addEventListener("scroll", revealWhenVisible, { passive: true });
+    window.addEventListener("resize", revealWhenVisible);
+    return () => {
+      window.removeEventListener("scroll", revealWhenVisible);
+      window.removeEventListener("resize", revealWhenVisible);
+    };
+  }, []);
+
+  return (
+    <div ref={frameRef} className="mx-auto w-full max-w-[20rem] overflow-hidden rounded-lg border bg-card">
+      {isVisible ? (
+        <iframe
+          className="block aspect-[9/16] w-full"
+          src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+          title={`فيديو جمعية الخير للجميع رقم ${index}`}
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+        />
+      ) : (
+        <div className="grid aspect-[9/16] w-full place-items-center bg-secondary" aria-label={`فيديو جمعية الخير للجميع رقم ${index}`} />
+      )}
+    </div>
+  );
+}
+
+export function VideosSection() {
+  return (
+    <section id="videos" aria-labelledby="videos-heading" className="border-t">
+      <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+        <h2 id="videos-heading" className="text-3xl font-extrabold">فيديوهات الجمعية</h2>
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {youtubeShorts.map((videoId, index) => <LazyYouTubeShort key={videoId} videoId={videoId} index={index + 1} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function VolunteerSection() {
+  const [values, setValues] = useState<VolunteerRegistration>({ name: "", phone: "", location: "", age: "", availability: "" });
+  const [error, setError] = useState<string | null>(null);
+  const [preparedHref, setPreparedHref] = useState<string | null>(null);
+
+  const updateField = (field: keyof VolunteerRegistration, value: string) => {
+    setValues((current) => ({ ...current, [field]: value }));
+    setError(null);
+  };
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const parsed = volunteerRegistrationSchema.safeParse(values);
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message ?? "راجع البيانات وحاول مرة أخرى.");
+      setPreparedHref(null);
+      return;
+    }
+
+    const href = createVolunteerWhatsAppUrl(parsed.data);
+    setPreparedHref(href);
+    setError(null);
+    window.open(href, "_blank", "noopener,noreferrer");
+  };
+
+  return (
+    <section id="volunteer" aria-labelledby="volunteer-heading" className="bg-secondary">
+      <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+        <div className="mx-auto max-w-3xl">
+          <h2 id="volunteer-heading" className="text-3xl font-extrabold">انضم لينا كمتطوع</h2>
+          <form className="mt-8 space-y-5" onSubmit={handleSubmit} noValidate>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="space-y-2">
+                <label htmlFor="volunteer-name" className="font-bold">الاسم <span aria-hidden="true">*</span></label>
+                <input id="volunteer-name" name="name" autoComplete="name" required maxLength={100} value={values.name} onChange={(event) => updateField("name", event.currentTarget.value)} aria-invalid={Boolean(error && !values.name.trim())} aria-describedby={error && !values.name.trim() ? "volunteer-form-error" : undefined} className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+              </div>
+              <div className="space-y-2">
+                <label htmlFor="volunteer-phone" className="font-bold">رقم الموبايل <span aria-hidden="true">*</span></label>
+                <input id="volunteer-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={20} value={values.phone} onChange={(event) => updateField("phone", event.currentTarget.value)} aria-invalid={Boolean(error && values.phone.trim().length < 8)} aria-describedby={error && values.phone.trim().length < 8 ? "volunteer-form-error" : undefined} className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" dir="ltr" />
+              </div>
+              <div className="space-y-2">
+                <label htmlFor="volunteer-location" className="font-bold">المنطقة أو العنوان</label>
+                <input id="volunteer-location" name="location" autoComplete="street-address" maxLength={160} value={values.location} onChange={(event) => updateField("location", event.currentTarget.value)} className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+              </div>
+              <div className="space-y-2">
+                <label htmlFor="volunteer-age" className="font-bold">السن (اختياري)</label>
+                <input id="volunteer-age" name="age" type="text" inputMode="numeric" maxLength={3} value={values.age} onChange={(event) => updateField("age", event.currentTarget.value)} aria-invalid={Boolean(error && values.age && !/^\d{0,3}$/.test(values.age.trim()))} aria-describedby={error && values.age && !/^\d{0,3}$/.test(values.age.trim()) ? "volunteer-form-error" : undefined} className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+              </div>
+              <div className="space-y-2 sm:col-span-2">
+                <label htmlFor="volunteer-availability" className="font-bold">المهارة أو وقت التطوع المتاح</label>
+                <input id="volunteer-availability" name="availability" maxLength={240} value={values.availability} onChange={(event) => updateField("availability", event.currentTarget.value)} className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+              </div>
+            </div>
+            {error && <p id="volunteer-form-error" role="alert" className="text-sm font-bold text-destructive">{error}</p>}
+            {preparedHref && <div role="status" className="space-y-1 text-sm text-primary"><p>تم تجهيز الرسالة. أرسلها بنفسك من واتساب لإتمام التسجيل.</p><a href={preparedHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center font-bold underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">فتح واتساب</a></div>}
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Button type="submit" className="min-h-11"><MessageCircle aria-hidden="true" />سجّل كمتطوع</Button>
+              <Button asChild variant="outline" className="min-h-11"><a href={`tel:${PHONE}`}><Phone aria-hidden="true" />اتصل بالجمعية</a></Button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function ContactSection() { return (
       <section id="donate" className="bg-secondary">
         <div className="mx-auto max-w-4xl px-5 py-20 text-center">

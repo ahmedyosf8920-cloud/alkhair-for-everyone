@@ -8,6 +8,8 @@ import {
   NewsSection,
   PortalsSection,
   ProgramsSection,
+  VideosSection,
+  VolunteerSection,
   WorkAreasSection,
 } from "@/components/association/sections";
 import { portals } from "@/lib/association";
@@ -33,6 +35,8 @@ function Index() {
     <WorkAreasSection />
     <ProgramsSection />
     <NewsSection />
+    <VideosSection />
+    <VolunteerSection />
     <ContactSection />
   </>;
 }
