@@ -1,10 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://alkhair-for-everyone.lovable.app/</loc>
+    <loc>https://ahmedyosf8920-cloud.github.io/alkhair-for-everyone/</loc>
+    <changefreq>weekly</changefreq>
   </url>
-  <url><loc>https://alkhair-for-everyone.lovable.app/about</loc></url>
-  <url><loc>https://alkhair-for-everyone.lovable.app/activities</loc></url>
-  <url><loc>https://alkhair-for-everyone.lovable.app/news</loc></url>
-  <url><loc>https://alkhair-for-everyone.lovable.app/contact</loc></url>
+  <url>
+    <loc>https://ahmedyosf8920-cloud.github.io/alkhair-for-everyone/about/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://ahmedyosf8920-cloud.github.io/alkhair-for-everyone/activities/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://ahmedyosf8920-cloud.github.io/alkhair-for-everyone/news/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://ahmedyosf8920-cloud.github.io/alkhair-for-everyone/contact/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
 </urlset>

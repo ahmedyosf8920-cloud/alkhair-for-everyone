@@ -1,6 +1,6 @@
 import { association } from "@/lib/association";
 
-export const siteUrl = "https://alkhair-for-everyone.lovable.app";
+export const siteUrl = "https://ahmedyosf8920-cloud.github.io/alkhair-for-everyone";
 export const publicPages = [
   { path: "/", label: "الرئيسية" },
   { path: "/about", label: "من نحن" },
@@ -24,7 +24,7 @@ export const organization = {
 };
 
 export function pageHead(path: string, title: string, description: string, type = "WebPage") {
-  const url = `${siteUrl}${path}`;
+  const url = `${siteUrl}${path === "/" ? "/" : `${path}/`}`;
   return {
     meta: [
       { title },

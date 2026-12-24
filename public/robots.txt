@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alkhair-for-everyone.lovable.app/sitemap.xml
+Sitemap: https://ahmedyosf8920-cloud.github.io/alkhair-for-everyone/sitemap.xml
