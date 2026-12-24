@@ -305,7 +305,7 @@ export function VolunteerSection() {
     <section id="volunteer" aria-labelledby="volunteer-heading" className="bg-secondary">
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
         <div className="mx-auto max-w-3xl">
-          <h2 id="volunteer-heading" className="text-3xl font-extrabold">انضم لينا كمتطوع</h2>
+          <h2 id="volunteer-heading" className="text-3xl font-extrabold">التطوع معنا — انضم لينا كمتطوع</h2>
           <form className="mt-8 space-y-5" onSubmit={handleSubmit} noValidate>
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="space-y-2">

@@ -14,7 +14,7 @@ export const organization = {
   "@type": "NGO",
   "@id": `${siteUrl}/#association`,
   name: "جمعية الخير للجميع",
-  alternateName: ["Al Khair For Everyone Association", "جمعية الخير للجميع بني سويف"],
+  alternateName: ["Al Khair For Everyone Association", "الخير للجميع", "جمعية الخير للجميع بني سويف"],
   url: `${siteUrl}/`,
   logo: `${siteUrl}/__l5e/assets-v1/46314987-cce7-4160-bac6-931402811b12/association-logo.jpg`,
   image: `${siteUrl}/__l5e/assets-v1/46314987-cce7-4160-bac6-931402811b12/association-logo.jpg`,
