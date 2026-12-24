@@ -2,10 +2,10 @@
 // The Lovable build keeps using vite.config.ts unchanged.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+const base = "/alkhair-for-everyone/";
+
 export default defineConfig({
-  vite: {
-    base: "/alkhair-for-everyone/",
-  },
+  vite: { base },
   tanstackStart: {
     server: { entry: "server" },
     prerender: {
@@ -14,8 +14,12 @@ export default defineConfig({
       autoSubfolderIndex: true,
       filter: ({ path }: { path: string }) => !path.startsWith("/admin"),
     },
-  },
-  nitro: {
-    preset: "static",
+    pages: [
+      { path: "/" },
+      { path: "/about" },
+      { path: "/activities" },
+      { path: "/news" },
+      { path: "/contact" },
+    ],
   },
 });
