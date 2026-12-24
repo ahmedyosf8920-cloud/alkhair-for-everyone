@@ -88,7 +88,7 @@ export const programs = [
     title: "بطاطين وكسوة الشتاء",
     text: "مجال مستهدف لدعم الأسر بالبطاطين والكسوة الشتوية.",
     points: ["توفير البطاطين والأغطية.", "دعم الأسر بالملابس والكسوة الشتوية."],
-    images: [{ src: blanketsImage.url, alt: "مجموعة بطاطين ملونة ضمن مبادرة بطاطين وكسوة الشتاء." }],
+    images: [{ src: blanketsImage.url, alt: "مجموعة بطاطين ملونة ضمن مبادرة بطاطين وكسوة الشتاء من جمعية الخير للجميع في بني سويف." }],
   },
   {
     icon: Gift,
@@ -112,7 +112,7 @@ export function HomeBanner() { return (
             <img src={logoImage.url} fetchPriority="high" alt="شعار جمعية الخير للجميع: لهب أخضر وذهبي داخل ورقة" className="block h-auto w-full" />
           </div>
           <p className="mb-2 font-bold text-accent">الخير يجمعنا</p>
-          <h1 className="text-2xl font-extrabold leading-tight md:text-3xl">معاً لنشر الأمل والعطاء</h1>
+          <h1 className="text-2xl font-extrabold leading-tight md:text-3xl">جمعية الخير للجميع — معاً لنشر الأمل والعطاء</h1>
           <p className="mx-auto mt-2 max-w-2xl text-base opacity-90">معاً لدعم صحة أطفالنا وإعمار بيوتنا ورسم الأمل للجميع.</p>
           <div className="mt-4 flex flex-wrap justify-center gap-3">
             <Link to="/contact" className="rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-2 bg-accent px-7 py-3 font-bold text-accent-foreground">طرق التبرع</Link>

@@ -14,12 +14,21 @@ export const organization = {
   "@type": "NGO",
   "@id": `${siteUrl}/#association`,
   name: "جمعية الخير للجميع",
-  alternateName: "Al Khair For Everyone Association",
+  alternateName: ["Al Khair For Everyone Association", "جمعية الخير للجميع بني سويف"],
   url: `${siteUrl}/`,
-  description: `جمعية أهلية، رقم الإشهار ${association.registrationNumber} لسنة ${association.registrationYear}، تعمل داخل ${association.operatingCountry} فقط.`,
+  logo: `${siteUrl}/__l5e/assets-v1/46314987-cce7-4160-bac6-931402811b12/association-logo.jpg`,
+  image: `${siteUrl}/__l5e/assets-v1/46314987-cce7-4160-bac6-931402811b12/association-logo.jpg`,
+  description: `جمعية خيرية أهلية في بني سويف، رقم الإشهار ${association.registrationNumber} لسنة ${association.registrationYear}، تعمل داخل ${association.operatingCountry} فقط في المساعدات والتبرعات وكفالة الأسر والتطوع.`,
+  foundingDate: `${association.foundedYear}`,
   telephone: "+201147270703",
   areaServed: "EG",
   address: { "@type": "PostalAddress", streetAddress: "كوم أبو خلاد", addressLocality: "مركز ناصر", addressRegion: "بني سويف", addressCountry: "EG" },
+  sameAs: [
+    "https://www.facebook.com/share/1SKRheGhW8/",
+    "https://www.facebook.com/groups/2441241706102404",
+    "https://www.instagram.com/alkhair_lilgamee",
+    "https://www.youtube.com/@alkhair-lilgamee",
+  ],
   contactPoint: { "@type": "ContactPoint", telephone: "+201147270703", contactType: "التواصل والتبرع", availableLanguage: "ar" },
 };
 
