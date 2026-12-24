@@ -29,6 +29,7 @@ export function pageHead(path: string, title: string, description: string, type 
     meta: [
       { title },
       { name: "description", content: description },
+      { name: "google-site-verification", content: "0CY0cn8g5x8mUtLWH-kHkCeqR8bD7dXDHJodqZE0XfQ" },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
