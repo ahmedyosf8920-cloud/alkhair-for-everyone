@@ -20,6 +20,8 @@ export default defineConfig({
       { path: "/activities" },
       { path: "/news" },
       { path: "/contact" },
+      { path: "/privacy" },
+      { path: "/transparency" },
     ],
   },
 });

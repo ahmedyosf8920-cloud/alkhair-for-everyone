@@ -20,4 +20,12 @@
     <loc>https://ahmedyosf8920-cloud.github.io/alkhair-for-everyone/contact/</loc>
     <changefreq>weekly</changefreq>
   </url>
+  <url>
+    <loc>https://ahmedyosf8920-cloud.github.io/alkhair-for-everyone/privacy/</loc>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://ahmedyosf8920-cloud.github.io/alkhair-for-everyone/transparency/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
 </urlset>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { Heart, Package, ShoppingBasket, Gift, HandCoins, Phone, Truck, Smartphone, ExternalLink, ClipboardList, Users, MessageCircle, Newspaper } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -206,60 +206,45 @@ export function NewsSection() { return (
       </section>
 ); }
 
-const youtubeShorts = ["n9aWW2o8E9c", "7Whp4LTCDwE"];
+const youtubeShorts = [
+  { id: "n9aWW2o8E9c", title: "الخير بقى أقرب وأسهل مع جمعية الخير للجميع | إطلاق موقعنا" },
+  { id: "cpUYKzWrxuQ", title: "العمل الخيري فعل.. مش كلام | جمعية الخير للجميع - بني سويف" },
+  { id: "oZ34yWqG538", title: "نفس الحاجة في بيتين | جمعية الخير للجميع - بني سويف" },
+  { id: "WUQZeOCLMpA", title: "في شهر رجب ١٤٤٨: إطعام أهل بيت باب خير كبير" },
+  { id: "LOIo_7dGsyM", title: "نفسك تتطوّع معانا؟ سجّل اسمك من على موقعنا" },
+];
 
-function LazyYouTubeShort({ videoId, index }: { videoId: string; index: number }) {
-  const frameRef = useRef<HTMLDivElement | null>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const frame = frameRef.current;
-    if (!frame) return;
-
-    if (typeof IntersectionObserver !== "undefined") {
-      const observer = new IntersectionObserver(([entry]) => {
-        if (entry?.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      }, { rootMargin: "0px", threshold: 0.01 });
-      observer.observe(frame);
-      return () => observer.disconnect();
-    }
-
-    const revealWhenVisible = () => {
-      const bounds = frame.getBoundingClientRect();
-      if (bounds.top < window.innerHeight && bounds.bottom >= 0 && bounds.left < window.innerWidth && bounds.right >= 0) {
-        setIsVisible(true);
-        window.removeEventListener("scroll", revealWhenVisible);
-        window.removeEventListener("resize", revealWhenVisible);
-      }
-    };
-    revealWhenVisible();
-    window.addEventListener("scroll", revealWhenVisible, { passive: true });
-    window.addEventListener("resize", revealWhenVisible);
-    return () => {
-      window.removeEventListener("scroll", revealWhenVisible);
-      window.removeEventListener("resize", revealWhenVisible);
-    };
-  }, []);
+function LazyYouTubeShort({ videoId, title, index }: { videoId: string; title: string; index: number }) {
+  const [playing, setPlaying] = useState(false);
 
   return (
-    <div ref={frameRef} className="mx-auto w-full max-w-[20rem] overflow-hidden rounded-lg border bg-card">
-      {isVisible ? (
-        <iframe
-          className="block aspect-[9/16] w-full"
-          src={`https://www.youtube-nocookie.com/embed/${videoId}`}
-          title={`فيديو جمعية الخير للجميع رقم ${index}`}
-          loading="lazy"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
-        />
-      ) : (
-        <div className="grid aspect-[9/16] w-full place-items-center bg-secondary" aria-label={`فيديو جمعية الخير للجميع رقم ${index}`} />
-      )}
-    </div>
+    <figure className="mx-auto w-full max-w-[20rem]">
+      <div className="overflow-hidden rounded-lg border bg-card">
+        {playing ? (
+          <iframe
+            className="block aspect-[9/16] w-full"
+            src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`}
+            title={title}
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+        ) : (
+          <button type="button" onClick={() => setPlaying(true)} className="group relative block w-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring" aria-label={`تشغيل الفيديو ${index}: ${title}`}>
+            <img src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`} alt={`غلاف فيديو: ${title}`} loading="lazy" width={480} height={360} className="block aspect-[9/16] w-full object-cover" />
+            <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-black/25 transition group-hover:bg-black/35">
+              <span className="grid size-14 place-items-center rounded-full bg-accent text-accent-foreground">▶</span>
+            </span>
+          </button>
+        )}
+      </div>
+      <figcaption className="mt-3 text-center text-sm leading-6 text-muted-foreground">
+        {title}
+        {" · "}
+        <a className="text-primary underline" href={`https://www.youtube.com/shorts/${videoId}`} target="_blank" rel="noopener noreferrer">على يوتيوب</a>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -268,8 +253,8 @@ export function VideosSection() {
     <section id="videos" aria-labelledby="videos-heading" className="border-t">
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
         <h2 id="videos-heading" className="text-3xl font-extrabold">فيديوهات الجمعية</h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {youtubeShorts.map((videoId, index) => <LazyYouTubeShort key={videoId} videoId={videoId} index={index + 1} />)}
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {youtubeShorts.map((video, index) => <LazyYouTubeShort key={video.id} videoId={video.id} title={video.title} index={index + 1} />)}
         </div>
       </div>
     </section>

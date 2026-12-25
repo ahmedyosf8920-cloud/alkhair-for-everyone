@@ -31,7 +31,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
     <footer className="border-t bg-secondary px-5 py-8 text-center text-sm leading-7 text-muted-foreground">
       <p className="font-bold text-primary">الخير يجمعنا — جمعية الخير للجميع</p>
       <p>جمعية خيرية في بني سويف — مساعدات وتبرعات وكفالة أسر وتطوع في كوم أبو خلاد، مركز ناصر · رقم الإشهار {association.registrationNumber} لسنة {association.registrationYear} · تعمل داخل مصر فقط</p>
-      <nav aria-label="روابط التذييل" className="mt-4 flex flex-wrap justify-center gap-2">{publicPages.map((page) => <Button asChild variant="link" key={page.path}><Link to={page.path}>{page.label}</Link></Button>)}</nav>
+      <nav aria-label="روابط التذييل" className="mt-4 flex flex-wrap justify-center gap-2">{publicPages.map((page) => <Button asChild variant="link" key={page.path}><Link to={page.path}>{page.label}</Link></Button>)}
+        <Button asChild variant="link"><Link to="/transparency">الشفافية وبيانات الجمعية</Link></Button>
+        <Button asChild variant="link"><Link to="/privacy">سياسة الخصوصية</Link></Button>
+      </nav>
       <nav aria-label="حسابات الجمعية على مواقع التواصل" className="mt-2 flex flex-wrap items-center justify-center gap-1">
         {socialLinks.map(({ platform, label, href }) => {
           const Icon = socialIcons[platform];
