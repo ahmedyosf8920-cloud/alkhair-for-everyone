@@ -42,7 +42,7 @@ const videoObject = {
 
 export const Route = createFileRoute("/video")({
   head: () => {
-    const base = pageHead("/video", videoTitle, shortDescription, "VideoObject");
+    const base = pageHead("/video", videoTitle, shortDescription, "WebPage");
     return {
       meta: [
         ...base.meta,
