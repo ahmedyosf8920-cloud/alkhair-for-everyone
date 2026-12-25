@@ -29,6 +29,8 @@ jobs:
       - name: Fix asset paths and add fallbacks
         run: |
           grep -rl '/__l5e/' .output/public | xargs -r sed -i -e 's#/alkhair-for-everyone/__l5e/#/__l5e/#g' -e 's#/__l5e/#/alkhair-for-everyone/__l5e/#g'
+          # second Google Search Console verification tag (the head manager keeps only one per name)
+          grep -rl '</head>' .output/public --include='*.html' | xargs -r sed -i 's#</head>#<meta name="google-site-verification" content="uyJnNc5KdngADdvWkTLw-ENv1NbQ2HNXFjrk33mKs5c"/></head>#'
           cp .output/public/index.html .output/public/404.html
           touch .output/public/.nojekyll
       - uses: actions/configure-pages@v5
