@@ -207,14 +207,14 @@ export function NewsSection() { return (
 ); }
 
 const youtubeShorts = [
-  { id: "n9aWW2o8E9c", title: "الخير بقى أقرب وأسهل مع جمعية الخير للجميع | إطلاق موقعنا" },
+  { id: "n9aWW2o8E9c", title: "الخير بقى أقرب وأسهل مع جمعية الخير للجميع | إطلاق موقعنا", page: "/video" as const },
   { id: "cpUYKzWrxuQ", title: "العمل الخيري فعل.. مش كلام | جمعية الخير للجميع - بني سويف" },
   { id: "oZ34yWqG538", title: "نفس الحاجة في بيتين | جمعية الخير للجميع - بني سويف" },
   { id: "WUQZeOCLMpA", title: "في شهر رجب ١٤٤٨: إطعام أهل بيت باب خير كبير" },
   { id: "LOIo_7dGsyM", title: "نفسك تتطوّع معانا؟ سجّل اسمك من على موقعنا" },
 ];
 
-function LazyYouTubeShort({ videoId, title, index }: { videoId: string; title: string; index: number }) {
+function LazyYouTubeShort({ videoId, title, index, page }: { videoId: string; title: string; index: number; page?: "/video" }) {
   const [playing, setPlaying] = useState(false);
 
   return (
@@ -243,6 +243,7 @@ function LazyYouTubeShort({ videoId, title, index }: { videoId: string; title: s
         {title}
         {" · "}
         <a className="text-primary underline" href={`https://www.youtube.com/shorts/${videoId}`} target="_blank" rel="noopener noreferrer">على يوتيوب</a>
+        {page && <>{" · "}<Link className="text-primary underline" to={page}>صفحة الفيديو</Link></>}
       </figcaption>
     </figure>
   );
@@ -254,7 +255,7 @@ export function VideosSection() {
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
         <h2 id="videos-heading" className="text-3xl font-extrabold">فيديوهات الجمعية</h2>
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {youtubeShorts.map((video, index) => <LazyYouTubeShort key={video.id} videoId={video.id} title={video.title} index={index + 1} />)}
+          {youtubeShorts.map((video, index) => <LazyYouTubeShort key={video.id} videoId={video.id} title={video.title} index={index + 1} page={"page" in video ? video.page : undefined} />)}
         </div>
       </div>
     </section>

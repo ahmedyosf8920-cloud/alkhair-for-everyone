@@ -22,6 +22,7 @@ export default defineConfig({
       { path: "/contact" },
       { path: "/privacy" },
       { path: "/transparency" },
+      { path: "/video" },
     ],
   },
 });
