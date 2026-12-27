@@ -4,7 +4,7 @@ import { PageHeading } from "@/components/association/site-shell";
 import { WorkAreasSection, ProgramsSection } from "@/components/association/sections";
 
 export const Route = createFileRoute("/activities")({
-  head: () => pageHead("/activities", "أنشطة ومشروعات الجمعية | جمعية الخير للجميع بني سويف", "ما أنجزته جمعية الخير للجميع في بني سويف وما هو قيد التوثيق، ثم مجالات العمل والمبادرات المستهدفة: مساعدات، كفالة أسر وأيتام، رعاية صحية، بطاطين الشتاء، ودعم ذوي الهمم.", "CollectionPage"),
+  head: () => pageHead("/activities", "أنشطة ومشروعات الجمعية | جمعية الخير للجميع بني سويف", "ما أنجزته جمعية الخير للجميع في بني سويف، ثم مجالات العمل والمبادرات المستهدفة: مساعدات، كفالة أسر وأيتام، رعاية صحية، بطاطين الشتاء، ودعم ذوي الهمم.", "CollectionPage"),
   component: ActivitiesPage,
 });
 
@@ -21,7 +21,7 @@ const done = [
   },
 ];
 
-const awaitingEvidence = [
+const fieldWork = [
   "زيارات دار الأيتام والدعم النفسي والمعنوي للأطفال.",
   "دعم أطفال مستشفى 57357 بالهدايا والأنشطة.",
   "توزيع كراتين المواد الغذائية على الأسر.",
@@ -30,7 +30,7 @@ const awaitingEvidence = [
 
 function ActivitiesPage() {
   return <>
-    <PageHeading title="أنشطة ومشروعات جمعية الخير للجميع في بني سويف" description="ما تم إنجازه فعلاً، وما هو قيد التوثيق، ثم مجالات العمل والمبادرات المستهدفة." />
+    <PageHeading title="أنشطة ومشروعات جمعية الخير للجميع في بني سويف" description="ما تم إنجازه فعلاً، ثم مجالات العمل والمبادرات المستهدفة." />
 
     <section className="mx-auto max-w-6xl px-5 py-14">
       <h2 className="text-3xl font-extrabold">ما تم إنجازه وتوثيقه</h2>
@@ -45,14 +45,13 @@ function ActivitiesPage() {
       </div>
 
       <div className="mt-10 rounded-lg border bg-secondary p-6">
-        <h3 className="text-xl font-bold">أنشطة ميدانية قيد التوثيق</h3>
+        <h3 className="text-xl font-bold">أنشطة ميدانية</h3>
         <p className="mt-3 leading-7 text-muted-foreground">
-          الجمعية تعمل في هذه الأنشطة، لكن الموقع لا ينشرها كأنشطة منفذة حتى تصلنا تواريخها وأعداد المستفيدين منها. لا نضع تواريخ أو أرقاماً من عندنا.
+          الجمعية بتعمل في الأنشطة دي ميدانياً. تفاصيل كل نشاط بتاريخه وعدد المستفيدين منه هتتنشر هنا أول ما تتأكد البيانات.
         </p>
         <ul className="mt-4 space-y-2 leading-7">
-          {awaitingEvidence.map((item) => <li key={item} className="flex gap-3"><span aria-hidden="true" className="text-primary">●</span><span>{item}</span></li>)}
+          {fieldWork.map((item) => <li key={item} className="flex gap-3"><span aria-hidden="true" className="text-primary">●</span><span>{item}</span></li>)}
         </ul>
-        <p className="mt-4 text-sm text-muted-foreground">المطلوب: تاريخ كل نشاط، وعدد المستفيدين أو الأسر، وصورة حقيقية من النشاط إن وُجدت.</p>
       </div>
     </section>
 

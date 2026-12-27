@@ -18,32 +18,28 @@ const associationFacts: Row[] = [
   { label: "نطاق العمل", value: "داخل جمهورية مصر العربية فقط" },
 ];
 
-const pending: { title: string; note: string; needed: string[] }[] = [
+const comingSoon: { title: string; note: string }[] = [
   {
     title: "مجلس الإدارة",
-    note: "لم تُنشر أسماء مجلس الإدارة بعد. لن نكتب أسماء من عندنا.",
-    needed: ["أسماء أعضاء مجلس الإدارة وصفة كل عضو (رئيس، أمين صندوق، عضو...)", "بداية ونهاية مدة المجلس الحالي", "صورة أو قرار الإشهار إن أردتم نشره"],
+    note: "هننشر أسماء أعضاء مجلس الإدارة وصفة كل عضو ومدة الدورة الحالية هنا أول ما تصلنا من الجمعية.",
   },
   {
-    title: "تقارير النشاط",
-    note: "لا توجد تقارير نشاط منشورة على الموقع حتى الآن.",
-    needed: ["تقرير النشاط السنوي بصيغة PDF (أو روابطه)", "تقارير الحملات المنتهية إن وُجدت", "أي تقرير مالي معتمد من الجمعية"],
+    title: "تقارير النشاط والتقارير المالية",
+    note: "التقرير السنوي وتقارير الحملات هتنزل هنا كملفات PDF أول ما تعتمدها الجمعية.",
   },
   {
     title: "ملخص التبرعات والمصروفات",
-    note: "لم تُنشر أرقام التبرعات أو المصروفات بعد، ولا نضع أرقاماً تقديرية.",
-    needed: ["إجمالي التبرعات عن الفترة المطلوبة", "إجمالي المصروفات وبنودها", "الفترة الزمنية التي تخص هذه الأرقام", "طريقة عرضها: إجمالي سنوي أم شهري"],
+    note: "هنعرض إجمالي التبرعات والمصروفات وبنودها عن فترة زمنية محددة، ومن غير أي أرقام تقديرية.",
   },
   {
     title: "سجل الأنشطة المنفذة",
-    note: "الموقع يعرض مجالات العمل والمبادرات المستهدفة، لكن تواريخ الأنشطة المنفذة وأعداد المستفيدين غير متوفرة.",
-    needed: ["قائمة الأنشطة التي نُفذت فعلاً", "تاريخ كل نشاط", "عدد المستفيدين أو الأسر في كل نشاط"],
+    note: "تواريخ الأنشطة وأعداد المستفيدين هتتضاف لصفحة الأنشطة أول ما تتأكد من الجمعية.",
   },
 ];
 
 function TransparencyPage() {
   return <>
-    <PageHeading title="بيانات الجمعية والشفافية" description="ما يمكن التحقق منه عن الجمعية، وما لم يصلنا بعد من بيانات." />
+    <PageHeading title="بيانات الجمعية والشفافية" description="ما يمكن التحقق منه عن الجمعية، وما سيُضاف إليها من بيانات." />
     <div className="mx-auto max-w-4xl px-5 py-14">
       <section>
         <h2 className="text-2xl font-extrabold">بيانات الجمعية</h2>
@@ -58,19 +54,15 @@ function TransparencyPage() {
       </section>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-extrabold">ما لم يتوفر بعد</h2>
+        <h2 className="text-2xl font-extrabold">بيانات ستُضاف قريباً</h2>
         <p className="mt-3 leading-8 text-muted-foreground">
-          هذه الأقسام موجودة في الصفحة لتُستكمل، لكنها فارغة عن قصد: لم نضع أي اسم أو رقم أو تقرير غير صادر عن الجمعية.
+          مفيش أسماء ولا أرقام ولا تقارير غير صادرة عن الجمعية على الصفحة. الأقسام دي هتتكمل أول ما البيانات الرسمية توصل.
         </p>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {pending.map((item) => (
+          {comingSoon.map((item) => (
             <article key={item.title} className="rounded-lg border bg-card p-6">
               <h3 className="text-xl font-bold">{item.title}</h3>
               <p className="mt-3 leading-7 text-muted-foreground">{item.note}</p>
-              <p className="mt-4 text-sm font-bold">المطلوب لتعبئته:</p>
-              <ul className="mt-2 space-y-2 text-sm leading-7">
-                {item.needed.map((n) => <li key={n} className="flex gap-2"><span aria-hidden="true" className="text-primary">●</span><span>{n}</span></li>)}
-              </ul>
             </article>
           ))}
         </div>

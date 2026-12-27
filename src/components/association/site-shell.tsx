@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, X, ExternalLink, Facebook, Instagram, Youtube } from "lucide-react";
+import { Menu, X, ExternalLink, Facebook, Instagram, Youtube, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { association, portals, socialLinks } from "@/lib/association";
 import { publicPages } from "@/lib/seo";
@@ -46,6 +46,15 @@ export function SiteShell({ children }: { children: ReactNode }) {
         })}
       </nav>
     </footer>
+    <a
+      href={association.whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="تواصل عبر واتساب (تفتح في نافذة جديدة)"
+      className="fixed bottom-4 left-4 z-30 inline-flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring lg:hidden"
+    >
+      <MessageCircle aria-hidden="true" className="size-6" />
+    </a>
   </div>;
 }
 

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Heart, Package, ShoppingBasket, Gift, HandCoins, Phone, Truck, Smartphone, ExternalLink, ClipboardList, Users, MessageCircle, Newspaper } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -263,65 +263,33 @@ export function VideosSection() {
 }
 
 export function VolunteerSection() {
-  const [values, setValues] = useState<VolunteerRegistration>({ name: "", phone: "", location: "", age: "", availability: "" });
-  const [error, setError] = useState<string | null>(null);
-  const [preparedHref, setPreparedHref] = useState<string | null>(null);
-
-  const updateField = (field: keyof VolunteerRegistration, value: string) => {
-    setValues((current) => ({ ...current, [field]: value }));
-    setError(null);
-  };
-
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const parsed = volunteerRegistrationSchema.safeParse(values);
-    if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "راجع البيانات وحاول مرة أخرى.");
-      setPreparedHref(null);
-      return;
-    }
-
-    const href = createVolunteerWhatsAppUrl(parsed.data);
-    setPreparedHref(href);
-    setError(null);
-    window.open(href, "_blank", "noopener,noreferrer");
-  };
-
+  const volunteerPortal = portals[2];
   return (
     <section id="volunteer" aria-labelledby="volunteer-heading" className="bg-secondary">
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-        <div className="mx-auto max-w-3xl">
-          <h2 id="volunteer-heading" className="text-3xl font-extrabold">التطوع معنا — انضم لينا كمتطوع</h2>
-          <form className="mt-8 space-y-5" onSubmit={handleSubmit} noValidate>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div className="space-y-2">
-                <label htmlFor="volunteer-name" className="font-bold">الاسم <span aria-hidden="true">*</span></label>
-                <input id="volunteer-name" name="name" autoComplete="name" required maxLength={100} value={values.name} onChange={(event) => updateField("name", event.currentTarget.value)} aria-invalid={Boolean(error && !values.name.trim())} aria-describedby={error && !values.name.trim() ? "volunteer-form-error" : undefined} className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
-              </div>
-              <div className="space-y-2">
-                <label htmlFor="volunteer-phone" className="font-bold">رقم الموبايل <span aria-hidden="true">*</span></label>
-                <input id="volunteer-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={20} value={values.phone} onChange={(event) => updateField("phone", event.currentTarget.value)} aria-invalid={Boolean(error && values.phone.trim().length < 8)} aria-describedby={error && values.phone.trim().length < 8 ? "volunteer-form-error" : undefined} className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" dir="ltr" />
-              </div>
-              <div className="space-y-2">
-                <label htmlFor="volunteer-location" className="font-bold">المنطقة أو العنوان</label>
-                <input id="volunteer-location" name="location" autoComplete="street-address" maxLength={160} value={values.location} onChange={(event) => updateField("location", event.currentTarget.value)} className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
-              </div>
-              <div className="space-y-2">
-                <label htmlFor="volunteer-age" className="font-bold">السن (اختياري)</label>
-                <input id="volunteer-age" name="age" type="text" inputMode="numeric" maxLength={3} value={values.age} onChange={(event) => updateField("age", event.currentTarget.value)} aria-invalid={Boolean(error && values.age && !/^\d{0,3}$/.test(values.age.trim()))} aria-describedby={error && values.age && !/^\d{0,3}$/.test(values.age.trim()) ? "volunteer-form-error" : undefined} className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
-              </div>
-              <div className="space-y-2 sm:col-span-2">
-                <label htmlFor="volunteer-availability" className="font-bold">المهارة أو وقت التطوع المتاح</label>
-                <input id="volunteer-availability" name="availability" maxLength={240} value={values.availability} onChange={(event) => updateField("availability", event.currentTarget.value)} className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
-              </div>
-            </div>
-            {error && <p id="volunteer-form-error" role="alert" className="text-sm font-bold text-destructive">{error}</p>}
-            {preparedHref && <div role="status" className="space-y-1 text-sm text-primary"><p>تم تجهيز الرسالة. أرسلها بنفسك من واتساب لإتمام التسجيل.</p><a href={preparedHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center font-bold underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">فتح واتساب</a></div>}
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button type="submit" className="min-h-11"><MessageCircle aria-hidden="true" />سجّل كمتطوع</Button>
-              <Button asChild variant="outline" className="min-h-11"><a href={`tel:${PHONE}`}><Phone aria-hidden="true" />اتصل بالجمعية</a></Button>
-            </div>
-          </form>
+        <div className="mx-auto max-w-3xl rounded-2xl bg-card p-8 text-center">
+          <h2 id="volunteer-heading" className="text-3xl font-extrabold">التطوع معنا</h2>
+          <p className="mt-4 leading-8 text-muted-foreground">
+            سجّل بياناتك في بوابة التطوع، وهنتواصل معاك على واتساب. مفيش شروط، وبنعلّمك كل حاجة من الأول.
+          </p>
+          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+            {volunteerPortal && (
+              <Button asChild size="lg" className="min-h-12">
+                <a href={volunteerPortal.href} target="_blank" rel="noopener noreferrer" aria-label="فتح بوابة التطوع (تفتح في نافذة جديدة)">
+                  سجّل في بوابة التطوع<ExternalLink aria-hidden="true" />
+                </a>
+              </Button>
+            )}
+            <Button asChild variant="outline" size="lg" className="min-h-12">
+              <a href={association.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب (تفتح في نافذة جديدة)">
+                <MessageCircle aria-hidden="true" />تواصل عبر واتساب
+              </a>
+            </Button>
+          </div>
+          <p className="mt-5 text-sm text-muted-foreground">
+            البيانات اللي بتسجّلها في البوابة بتتعامل حسب{" "}
+            <Link to="/privacy" className="font-bold text-primary underline underline-offset-4">سياسة الخصوصية</Link>.
+          </p>
         </div>
       </div>
     </section>
